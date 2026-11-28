@@ -9,7 +9,8 @@ app.use(
   "/__/auth",
   createProxyMiddleware({
     //target: "https://urilinks-2f721.firebaseapp.com",
-    target: "https://urilinks-development.firebaseapp.com",
+    //target: "https://urilinks-development.firebaseapp.com",
+    target: "https://urilinks-2f721.firebaseapp.com",
     changeOrigin: true,
     secure: true,
   })
