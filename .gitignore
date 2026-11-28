@@ -1,0 +1,15 @@
+node_modules/
+public/dist/
+.env.test
+.env.development
+.env.production
+.env
+users-auth.json
+readme.md
+
+.github/workflows/
+
+/errors
+/*.txt
+/*.lnk
+*.bak

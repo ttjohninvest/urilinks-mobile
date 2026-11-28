@@ -1,0 +1,2 @@
+/* Generated separately so Webpack 3 does not require modern PostCSS loaders. */
+@tailwind utilities;

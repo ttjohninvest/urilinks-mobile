@@ -1,0 +1,130 @@
+.box-layout {
+  align-items: center;
+  //background: url('/images/bg.jpg');
+  background: url('/images/logo-orange-u.jpg');
+  background-size: cover;
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  width: 100vw;
+}
+
+.wh {
+  width:40vw;
+  height:35vh;
+}
+
+.box-layout__box {
+  background: fade-out(white, .15);
+  // border-radius: 3px;
+  padding: $l-size $m-size;
+  text-align: center;
+  // width: 100rem;
+  height: 25rem;
+  width:50rem;
+}
+
+.box-layout__title {
+  margin: 0 0 $m-size 0;
+  line-height: 1;
+}
+
+.website-background-color {
+  background-color:#D3D3D3;
+}
+
+.card-background-color {
+  background-color: white;
+}
+
+.rounded-bl-md-1 {
+  border-radius: 0 0 0 6px;
+}
+
+.rounded-br-md-1 {
+  border-radius: 0 0 6px 0;
+}
+
+.rounded-tl-md-1 {
+  border-radius: 6px 0 0 0;
+}
+
+.rounded-tr-md-1 {
+  border-radius: 0 6px 0 0;
+}
+
+.rounded-bl-lg-1 {
+  border-radius: 0 0 0 8px;
+}
+
+.rounded-br-lg-1 {
+  border-radius: 0 0 8px 0;
+}
+
+.rounded-tl-lg-1 {
+  border-radius: 8px 0px 0px 0px;
+}
+
+.rounded-tr-lg-1 {
+  border-radius: 0 8px 0 0;
+}
+
+.rounded-lg-1 {
+  border-radius: 8px;
+}
+
+.rounded-md-1 {
+  border-radius: 6px;
+}
+
+.padding-bottom-1 {
+  padding-bottom:1rem;
+}
+
+.padding-bottom-4x {
+  padding-bottom:5px;
+}
+
+.padding-bottom-2 {
+  padding-bottom:1rem;
+}
+
+.padding-bottom-5z {
+  padding-bottom:1.5rem;
+}
+
+.padding-bottom-5z1 {
+  padding-bottom:1rem;
+}
+
+.padding-bottom-11 {
+  padding-bottom:1rem;
+}
+
+.padding-bottom-116 {
+  padding-bottom:1.25rem;
+}
+
+.padding-bottom-117 {
+  padding-bottom:1.5rem;
+}
+
+.padding-bottom-118 {
+  padding-bottom:2rem;
+}
+
+.padding-bottom-3 {
+  padding-bottom:-1rem;
+}
+
+.padding-left-2 {
+  padding-left:1rem;
+}
+
+.padding-left-4x {
+  padding-left:2px;
+}
+
+.padding-left-4x {
+  padding-right:2px;
+}

@@ -1,0 +1,29 @@
+.page-header {
+  background: $off-white;
+  margin-bottom: $l-size;
+  padding: $l-size 0;
+}
+
+.page-header-4 {
+ 
+  margin-bottom: $l-size;
+  padding: $l-size 0;
+}
+
+.page-header-2 {
+  background: $off-white;
+  margin-bottom: $l-size;
+  padding: $l-size2 0;
+}
+
+.page-header__actions {
+  margin-top: $m-size;
+}
+
+.page-header__title {
+  font-weight: 300;
+  margin: 0;
+  span {
+    font-weight: 700;
+  }
+}

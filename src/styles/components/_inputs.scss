@@ -1,0 +1,62 @@
+
+// input#termid[type="text"] {
+//     width: 100%;
+//     padding: 10px;
+//     border: 1px solid #ccc;
+//     box-sizing: border-box;
+// }
+
+.responsive-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+// select#mode {
+//     min-width: 300px;
+//     padding: 10px;
+//     border: 1px solid #ccc;
+//     box-sizing: border-box;
+// }
+
+
+.text-input {
+  //border: 1px solid #cacccd;
+  border: 1px solid #fbbf77;
+  //height: 50px;
+  //height: 30px;
+  font-size: $font-size-large;
+  font-weight: 300;
+  padding: $s-size;
+  //border-radius:30px;
+  
+}
+
+input[type="checkbox"].largerCheckbox {
+  width: 20px;
+  height: 20px;
+}
+
+.text-input-filters {
+  
+  margin-top: 10px;
+}
+
+.select-filters {
+  
+  margin-top: 10px;
+}
+
+.select {
+  @extend .text-input;
+}
+
+.textarea {
+  @extend .text-input;
+  height: 10rem;
+}
+
+input[type='radio'] { 
+  transform: scale(2); 
+}
