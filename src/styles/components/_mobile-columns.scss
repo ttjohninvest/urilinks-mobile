@@ -1,0 +1,45 @@
+/* Mobile application only: one screen-width panel at a time. */
+
+.mobile-columns {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: 100vw;
+  max-width: 100vw;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
+}
+
+.mobile-columns > .mobile-column {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-wrap: anywhere;
+}
+
+.mobile-columns .width30menupane,
+.mobile-columns .width30menupane2,
+.mobile-columns .scrollable-div3 {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+}
+
+.mobile-column-two .width295,
+.mobile-column-two .width325 {
+  max-width: calc(100% - 1rem);
+}
+
+.mobile-column-two fieldset {
+  min-width: 0;
+  max-width: 100%;
+}

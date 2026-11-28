@@ -1,6 +1,7 @@
 const DISPLAY_THIS_MANY_LINKS = 100;
 import Constants from "./Constants";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useLayoutEffect } from "react";
+import "../styles/components/_mobile-columns.scss";
 import OnlineStatus from "./OnlineStatus";
 import { startSetHashtagsOnly } from "../actions/links";
 
@@ -98,6 +99,16 @@ import FollowingOnlineToasts from "./FollowingOnlineToasts";
 // } from "../actions/links";
 
 function ExpandableArray(props) {
+  const mobileColumnsRef = useRef(null);
+  const mobileMiddleRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const row = mobileColumnsRef.current;
+    const middle = mobileMiddleRef.current;
+    if (row && middle) {
+      row.scrollLeft = middle.offsetLeft;
+    }
+  }, []);
   const [expanded, setExpanded] = useState(props.morehashtags);
   const [uid, setUid] = useState("");
   const [email, setEmail] = useState("");
@@ -2226,8 +2237,7 @@ useEffect(() => {
   //     <div>
 
   //   {props.links.map((link) => (
-  //   <div key={link.id}>
-  //     {link.Url}
+  //   <div key={link.id}>//     {link.Url}
   //   </div>
   // ))}
   // </div>
@@ -2719,8 +2729,8 @@ const source =
           )}
         </div>
 
-        <div className="tw-flex tw-flex-row tw-flex-nowrap tw-w-[100%]">
-          <div>
+        <div className="mobile-columns" ref={mobileColumnsRef}>
+          <div className="mobile-column mobile-column-one">
             {/* 1st column 1 column */}
             {console.log(
               "DEFAULT PAGE HASHTAGS =",
@@ -2897,7 +2907,7 @@ const source =
           </div>
 
           {/* 2nd column 2 column */}
-          <div className="tw-mt-[-3rem] middle-column">
+          <div className="middle-column mobile-column mobile-column-two" ref={mobileMiddleRef}>
             <div className="borderblue-">
               {isMobile() === true && (
                 <div className="tw-inline-block tw-ml-[1rem] tw-mb-[1rem]">
@@ -3690,8 +3700,8 @@ const source =
 
           {/*3rd column 3 column */}
 
-          {isMobile() === false && (
-            <div>
+          {true && (
+            <div className="mobile-column mobile-column-three">
               {props.isinfinitescroll.isinfinitescroll === false ? (
                 <div className="scrollable-div3">
                   <div

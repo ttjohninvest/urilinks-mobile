@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 import Constants from "./Constants";
 import ConstantsLanguage from "./ConstantsLanguage";
 import React, { useState, useEffect, useCallback, useRef } from "react";
@@ -59,7 +50,7 @@ import { setBmok2 } from "../actions/bmok";
 import { setGoogleUserData } from "../actions/googleuserdata";
 import { setPhotourl } from "../actions/photourl";
 import setSignup from "../actions/signup";
-import Header2 from "./Header2";
+// Mobile header uses the same menu as the desktop header.
 import HeaderAccountMenu from "./HeaderAccountMenu";
 //import ReactSpeechKit from "ReactSpeechKit"
 import {
@@ -129,6 +120,33 @@ const Dropdown = ({ trigger, children }) => {
 };
 
 export const Header = (props) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileHeaderRef = useRef(null);
+  const mobileMenuButtonRef = useRef(null);
+  useClickOutside(mobileHeaderRef, () => setMobileMenuOpen(false));
+
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape" && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        if (mobileMenuButtonRef.current) mobileMenuButtonRef.current.focus();
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [mobileMenuOpen]);
+
+  const closeMobileMenuOnSelection = (event) => {
+    const target = event.target.closest("a, button");
+    if (target && ["uploadbookmarksfile", "manual", "termsandprivacy",
+      "header-add-link", "header-email-sharable-link", "header-gmail-contacts",
+      "header-batch-delete-links", "header-delete-all-links", "subscribe",
+      "friendlylogin", "friendlylogout", "closechatsession", "closemanual"
+    ].indexOf(target.id) !== -1) {
+      setMobileMenuOpen(false);
+    }
+  };
+
   console.log("HEADER SIGNUP AFTER RELOAD =", props.signup);
   console.log("HEADER AUTH UID AFTER RELOAD =", props.auth.uid);
   const [deleteAccountError, setDeleteAccountError] = useState(false);
@@ -1113,8 +1131,7 @@ const handleClick = useCallback(() => {
       props.setHasrefreshed({ hasrefreshed: false });
 
       setTheplan2({
-        customerId: "",
-        plan: "free",
+        customerId: "",plan: "free",
         subscriptionId: "",
         uid: "",
       });
@@ -1507,45 +1524,46 @@ console.log(
 
   return (
     <div className="">
-      {/* Vertical separators between visible desktop menu items */}
       <style>{`
-        .urilinks-header-menu-items {
-          column-gap: 1rem !important;
+        .uri-mobile-header { position: relative; z-index: 1001; background-color: #DB5705 !important; color: white; }
+        .uri-mobile-menu { background-color: #DB5705 !important; color: white; }
+        .uri-mobile-header img { margin-right: 0; }
+        .uri-mobile-menu .urilinks-header-menu-items {
+          display: flex !important;
+          flex-direction: column;
+          align-items: stretch !important;
+          gap: 0 !important;
+          width: 100%;
         }
-
-        /* Remove the extra horizontal padding on these two menu links. */
-        #uploadbookmarksfile {
-          padding-right: 0 !important;
+        .uri-mobile-menu .urilinks-header-menu-items > a,
+        .uri-mobile-menu .urilinks-header-menu-items > button {
+          display: block;
+          width: 100%;
+          text-align: left;
+          padding: 10px 12px !important;
+          min-height: 44px;
+          margin: 0;
+          white-space: normal;
+          color: white !important;
+          background-color: transparent !important;
+          text-decoration: none !important;
+          border-bottom: 1px solid rgba(255,255,255,.22);
         }
-
-        #termsandprivacy {
-          padding-left: 0 !important;
-          padding-right: 0 !important;
-        }import { startDeleteAccount } from './../actions/sp';
-
-
-        .urilinks-header-menu-items > :not(:empty) ~ :not(:empty) {
-          position: relative;
+        .uri-mobile-menu .urilinks-header-menu-items > a > span,
+        .uri-mobile-menu .urilinks-header-menu-items > button > span {
+          color: white !important; background: transparent !important;
         }
-
-        .urilinks-header-menu-items > :not(:empty) ~ :not(:empty)::before {
-          content: "";
-          position: absolute;
-          left: -0.5rem;
-          top: 50%;
-          transform: translateY(-50%);
-          height: 20px;
-          border-left: 1px solid rgba(255, 255, 255, 0.75);
-          pointer-events: none;
-        }
+        .uri-mobile-menu .urilinks-header-menu-items > :empty { display: none; }
+        .uri-mobile-menu-toggle:focus-visible { outline: 2px solid white !important; }
       `}</style>
-      {isMobile() === false ? (
         <div id="top">
           {!deleteAccountError ? (
             <header
-              className="tw-bg-[#DB5705]"
+              className="tw-bg-[#DB5705] uri-mobile-header"
+              ref={mobileHeaderRef}
               style={{
                 width: "100%",
+                backgroundColor: "#DB5705",
                 boxSizing: "border-box",
                 color: "white",
                 padding: "8px 14px",
@@ -1557,8 +1575,8 @@ console.log(
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  gap: "14px",
-                  flexWrap: "wrap",
+                  gap: "8px",
+                  flexWrap: "nowrap",
                 }}
               >
                 <div
@@ -1566,7 +1584,8 @@ console.log(
                     display: "flex",
                     alignItems: "center",
                     gap: "10px",
-                    minWidth: "220px",
+                    minWidth: 0,
+                    flex: "1 1 auto",
                   }}
                 >
                   <img
@@ -1577,7 +1596,7 @@ console.log(
                     alt="Logo"
                   />
 
-                  <div style={{ display: "flex", flexDirection: "column" }}>
+                  <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
                     <span
                       className="tw-text-[white] tw-cursor-default"
                       style={{
@@ -1608,13 +1627,72 @@ console.log(
                   </div>
                 </div>
 
+                {
+                //props.signup.signup === true 
+                props.auth.uid
+                || signup === "0" ? (
+                  <img
+                    src={photoURL}
+                    width="34"
+                    height="34"
+                    style={{ borderRadius: "50%", flex: "0 0 auto" }}
+                    className="profile-picture-ring"
+                    title={name + ", " + email + ", " + theplan}
+                    alt="Profile"
+                  />
+                ) : (
+                  <img
+                    src={myprofile}
+                    width="34"
+                    height="34"
+                    style={{ borderRadius: "50%", flex: "0 0 auto" }}
+                    title={name}
+                    alt="Profile"
+                    onError={(e) => {
+                      e.target.src = "/images/default-profile.png";
+                    }}
+                  />
+                )}
+                <button
+                  ref={mobileMenuButtonRef}
+                  type="button"
+                  className="uri-mobile-menu-toggle"
+                  aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                  aria-expanded={mobileMenuOpen}
+                  aria-controls="uri-mobile-header-menu"
+                  onClick={() => setMobileMenuOpen((previous) => !previous)}
+                  style={{ background: "transparent", color: "white", border: 0,
+                    width: "44px", height: "44px", flex: "0 0 44px",
+                    fontSize: "26px", cursor: "pointer" }}
+                >
+                  {mobileMenuOpen ? "×" : "☰"}
+                </button>
+              </div>
+
+              <div
+                id="uri-mobile-header-menu"
+                className="uri-mobile-menu"
+                onClick={closeMobileMenuOnSelection}
+                style={{
+                  backgroundColor: "#DB5705",
+                  marginTop: mobileMenuOpen ? "8px" : 0,
+                  paddingTop: "7px",
+                  borderTop: "1px solid rgba(255,255,255,0.22)",
+                  display: mobileMenuOpen ? "flex" : "none",
+                  flexDirection: "column",
+                  alignItems: "stretch",
+                  gap: 0,
+                  maxHeight: "65vh",
+                  overflowY: "auto",
+                }}
+              >
                 <div
                   style={{
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     gap: "10px",
-                    flex: "1 1 420px",
+                    flex: "0 1 auto",
                     flexWrap: "wrap",
                   }}
                 >
@@ -1680,46 +1758,6 @@ console.log(
                   )}
                 </div>
 
-                {
-                //props.signup.signup === true 
-                props.auth.uid
-                || signup === "0" ? (
-                  <img
-                    src={photoURL}
-                    width="34"
-                    height="34"
-                    style={{ borderRadius: "50%", flex: "0 0 auto" }}
-                    className="profile-picture-ring"
-                    title={name + ", " + email + ", " + theplan}
-                    alt="Profile"
-                  />
-                ) : (
-                  <img
-                    src={myprofile}
-                    width="34"
-                    height="34"
-                    style={{ borderRadius: "50%", flex: "0 0 auto" }}
-                    title={name}
-                    alt="Profile"
-                    onError={(e) => {
-                      e.target.src = "/images/default-profile.png";
-                    }}
-                  />
-                )}
-              </div>
-
-              <div
-                style={{
-                  marginTop: "8px",
-                  paddingTop: "7px",
-                  borderTop: "1px solid rgba(255,255,255,0.22)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "10px",
-                  flexWrap: "wrap",
-                }}
-              >
                 <div
                   className="urilinks-header-menu-items"
                   style={{
@@ -2156,11 +2194,6 @@ console.log(
             "Timeout error: To delete your accout, you will need to logout, relogin and then immediately delete the account."
           )}
         </div>
-      ) : (
-        <div>
-          <Header2 />
-        </div>
-      )}
     </div>
   );
 };
@@ -2214,31 +2247,3 @@ const mapDispatchToProps = (dispatch) => ({
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(Header);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
