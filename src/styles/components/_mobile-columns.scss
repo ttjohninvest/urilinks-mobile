@@ -34,9 +34,17 @@
   margin-left: 0;
 }
 
+.mobile-columns > .mobile-column-two {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+}
+
 .mobile-column-two .width295,
 .mobile-column-two .width325 {
-  max-width: calc(100% - 1rem);
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .mobile-column-two fieldset {
