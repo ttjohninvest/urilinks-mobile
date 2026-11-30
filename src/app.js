@@ -113,7 +113,7 @@ import { firebase } from "./firebase/firebase";
 import LoadingPage from "./components/LoadingPage";
 import CatFetcher from "./components/CatFetcher";
 
-
+//alert("imports done")
 
 let hasRendered = false;
 
