@@ -70,14 +70,10 @@ module.exports = (env) => {
           })
         },
         {
-          test: /\.(png|jpg|ico)$/,
-          exclude: /node_modules/,
-          loader: "url-loader",
-          options: {
-            limit: 4096,
-            name: "[name].[hash:8].[ext]"
-          }
-        }
+  test: /\.(png|jpg|ico)$/,
+  exclude: /node_modules/,
+  loader: "url-loader"
+}
       ]
     },
 
