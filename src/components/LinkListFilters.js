@@ -3050,7 +3050,7 @@ const source =
                   ) : (
                     <div>
                       <div className="minWidth- tw-bg-[#B7C9E2]"></div>
-                      <HashTagsButton
+                      {/* <HashTagsButton
                         elementRef2={elementRef2}
                         changeSortBy={changeSortBy}
                         //onSortChange2 = {onSortChange2}
@@ -3061,7 +3061,7 @@ const source =
                           setOpenHt(value);
                         }}
                         //setSortBy={setSortBy}
-                      />
+                      /> */}
                       {/* {readonly===false && <OthersButton
                         elementRef20={elementRef20}
                         changeSortBy={changeSortBy}
