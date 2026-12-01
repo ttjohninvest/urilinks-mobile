@@ -2108,28 +2108,31 @@ const playInPlaceVideo = (id, Url, frequency, event) => {
   }
 />
                 </div> */}
-                <a
-                  ref={myRef4}
-                  className="tw-inline-block"
-                  href={props.Url}
-                  //href={()=>{getYouTubeEmbedUrl(props.yturl)}}
-                  target="_blank"
-                  data-value={props.id}
-                  //title={"click to open the webpage: " + props.Url}
-                  onClick={(event) => storeScrollPosition(frequency, event)}
-                >
-                  <img
-                    ref={divRef}
-                    className="tw-rounded-[10px]"
-                    //style={{ width: "325px" }} //thumbnail
-                    style={{ width: "275px" }}
-                    //style={{ width: "200px" }}
-
-                    //title={props.yturl}
-                    src={props.yturl}
-                    //src={()=>{getYouTubeEmbedUrl(props.yturl)}}
-                  />
-                </a>
+               <a
+  ref={myRef2}
+  className="tw-inline-block"
+  style={{
+    display: "block",
+    width: "calc(100% - 2rem)",
+    marginLeft: "1rem",
+    marginRight: "1rem"
+  }}
+  href={props.Url}
+  target="_blank"
+  data-value={props.id}
+  onClick={(event) => storeScrollPosition(frequency, event)}
+>
+  <img
+    ref={divRef}
+    className="tw-rounded-[10px]"
+    style={{
+      width: "100%",
+      height: "auto",
+      display: "block"
+    }}
+    src={props.yturl}
+  />
+</a>
               </div>
             )}
           </div>
