@@ -1,5 +1,5 @@
-console.log = () => {};
-
+//console.log = () => {};
+//
 console.log("in app.js in react")
 import React, { useEffect } from "react";
 import ReactDOM from "react-dom";

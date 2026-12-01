@@ -164,7 +164,8 @@ export const SeeHashTagsPage = (props) => {
      */
     setTimeout(() => {
       if (typeof props.search === "function") {
-        props.search();
+        //props.search();
+        props.search(itemId);
       }
     }, 0);
   };

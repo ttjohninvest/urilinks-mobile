@@ -156,7 +156,14 @@ useEffect(() => {
     };
   }, [props.auth.uid]);
   const [openHt, setOpenHt] = useState(false);
-
+useEffect(() => {
+  if (openHt === true && mobileColumnsRef.current) {
+    mobileColumnsRef.current.scrollTo({
+      left: 0,
+      behavior: "smooth"
+    });
+  }
+}, [openHt]);
   const [isForm3Open, setIsForm3Open] = useState(false);
   const [activeItem, setActiveItem] = useState(0);
   const [aValue, setAValue] = useState(0);
@@ -1188,10 +1195,11 @@ useEffect(() => {
           ? select.options[select.selectedIndex].value
           : "";
     //console.log("search = () => {, selectedValue=" + selectedValue)
-    console.log("1 selectedValue=" + selectedValue + ", term=" + term);
+    
     let term = (
       window.document.getElementById("termid") || document.createElement("div")
     ).value.trim();
+    console.log("1 selectedValue=" + selectedValue + ", term=" + term);
     //alert("1 selectedValue="+selectedValue+", term="+term)
     window.localStorage.setItem("termid", term);
     props.setTextFilter(term);
@@ -1309,6 +1317,14 @@ useEffect(() => {
   const search = (z) => {
     console.log("1search");
     console.log("HASHTAG SEARCH CALLED", z);
+    console.log("SELECTED HASHTAG =", z);
+    if (z && mobileColumnsRef.current && mobileMiddleRef.current) {
+       console.log("SCROLLING TO COLUMN 2");
+  mobileColumnsRef.current.scrollTo({
+    left: mobileMiddleRef.current.offsetLeft,
+    behavior: "smooth"
+  });
+}
     setSearchRefresh((previous) => previous + 1);
     props.stopScrolling2();
 
