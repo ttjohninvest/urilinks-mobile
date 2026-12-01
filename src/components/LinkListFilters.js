@@ -3364,14 +3364,14 @@ const source =
                         </optgroup>
                       </select>
                     </div>
-                    {/* <HashTagsButton
+                    <HashTagsButton
   changeSortBy={changeSortBy}
   search={search}
   setSortBy={setSortBy}
   setOpenHt={(value) => {
     setOpenHt(value);
   }}
-/> */}
+/>
                     {/* <button className="tw-inline-block tw-ml-[1rem] button-2" onClick={seeHashTags} title="See hashtags">See Hashtags</button> */}
                     {/* {isForm3Open && (
                       <div></div>
