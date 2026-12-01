@@ -7,8 +7,8 @@ const BasicIframe = (props) => {
     width: "calc(100% - 2rem)",
     aspectRatio: "16 / 9",
     marginTop: "14px",
-    marginLeft: "1rem",
-    marginRight: "1rem",
+    //marginLeft: "1rem",
+    //marginRight: "1rem",
     borderRadius: "10px",
     overflow: "hidden"
   }}
