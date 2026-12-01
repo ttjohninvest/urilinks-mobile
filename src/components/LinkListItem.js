@@ -10,16 +10,17 @@ import { startAddLink2 } from "../actions/links";
 import { useDispatch } from "react-redux";
 
 //import visited from "../assets/images/visited-1.png";
-import {
-  FacebookEmbed,
-  InstagramEmbed,
-  LinkedInEmbed,
-  PinterestEmbed,
-  TikTokEmbed,
-  XEmbed,
-  YouTubeEmbed,
-  PlaceholderEmbed,
-} from "react-social-media-embed";
+// import {
+//   FacebookEmbed,
+//   InstagramEmbed,
+//   LinkedInEmbed,
+//   PinterestEmbed,
+//   TikTokEmbed,
+//   XEmbed,
+//   YouTubeEmbed,
+//   PlaceholderEmbed,
+// } from "react-social-media-embed";
+import { FacebookEmbed, XEmbed } from "react-social-media-embed";
 
 import {
   startRemoveLink,

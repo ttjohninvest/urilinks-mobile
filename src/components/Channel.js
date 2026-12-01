@@ -2,7 +2,8 @@ import React, { useEffect, useState, useRef } from "react";
 //import PropTypes from 'prop-types';
 //import firebase from 'firebase/app';
 //import 'firebase/database'; // Import the Realtime Database SDK
-import firebase from "firebase";
+//import firebase from "firebase";
+import { firebase } from "../firebase/firebase";
 import database from "./../firebase/firebase";
 import { useRtdbQuery } from "./../chat/hooks"; // Replaced Firestore hook with RTDB hook
 // Components

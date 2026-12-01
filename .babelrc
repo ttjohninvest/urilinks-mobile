@@ -1,6 +1,13 @@
 {
   "presets": [
-    "env",
+    ["env", {
+      "modules": false,
+      "targets": {
+        "chrome": "80",
+        "firefox": "78",
+        "safari": "13"
+      }
+    }],
     "react"
   ],
   "plugins": [

@@ -35,7 +35,7 @@ module.exports = (env) => {
   const CSSExtract = new ExtractTextPlugin("styles.css");
 
   return {
-    entry: ["babel-polyfill", "./src/app.js"],
+    entry: ["./src/app.js"],
 
     output: {
       path: path.join(__dirname, "public", "dist"),
@@ -69,18 +69,25 @@ module.exports = (env) => {
             ]
           })
         },
-        {
+     
+{
   test: /\.(png|jpg|ico)$/,
   exclude: /node_modules/,
-  loader: "url-loader"
+  loader: "file-loader",
+  options: {
+    name: "images/[name].[hash:8].[ext]"
+  }
 }
       ]
     },
 
-    plugins: [
-      CSSExtract,
+  plugins: [
+  CSSExtract,
 
-      new webpack.NamedModulesPlugin(),
+  new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/),
+
+  new webpack.NamedModulesPlugin(),
+  new webpack.optimize.ModuleConcatenationPlugin(),
 
       new webpack.DefinePlugin({
         "process.env.NODE_ENV":

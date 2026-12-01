@@ -21,7 +21,7 @@ import StickyFixed from "./StickyFixed";
 import ReadMore from "./ReadMore";
 import LinkList from "./LinkList";
 import { LinkList3 } from "./LinkList3.js";
-import honoring from "../assets/honoring/christmas-tree.png";
+//import honoring from "../assets/honoring/christmas-tree.png";
 //import honoring from "../assets/honoring/CurtisStone.png";
 //import setFrommenu from "../actions/frommenu";
 import { startSetFollowing, startSetFollower } from "../actions/following";
@@ -3712,14 +3712,14 @@ const source =
                       <div>
                         <div className="tw-flex tw-flex-row tw-justify-center tw-items-center tw-flex-wrap">
                           {/* <img src={honoring} width="150" height="200" className="tw-inline-block" /> Christmas tree came out right with this one */}
-                          <img
+                          {/* <img
                             src={honoring}
                             width="150"
                             height="200"
                             className="tw-inline-block"
-                          />
-                          <div className="tw-mb-[1rem]">Today, Honoring:</div>
-                          <div className="tw-mb-[1rem]">Christmas Tree</div>
+                          /> */}
+                          {/* <div className="tw-mb-[1rem]">Today, Honoring:</div>
+                          <div className="tw-mb-[1rem]">Christmas Tree</div> */}
                           {/* <div className="tw-mb-[1rem]">Curtis Stone, 1948 United States Olympian</div> */}
                         </div>
                       </div>
