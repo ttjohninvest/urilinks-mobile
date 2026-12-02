@@ -2115,7 +2115,7 @@ const playInPlaceVideo = (id, Url, frequency, event) => {
     display: "block",
     width: "calc(100% - 2rem)",
     //marginLeft: "1rem",
-    //marginRight: "1rem"
+    marginRight: "0.5rem"
   }}
   href={props.Url}
   target="_blank"
