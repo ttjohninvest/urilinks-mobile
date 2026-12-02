@@ -3251,7 +3251,7 @@ const source =
   >
     <button
       id="buttonid"
-      className={`ib width100 button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55`}
+      className={`ib width100 button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55 tw-min-h-[44px]`}
       style={{
         outline: "none",
         //paddingTop:"0.5rem",

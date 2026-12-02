@@ -71,6 +71,9 @@ const HashTagsButton = (props) => {
     >
       <button
         className="button-2 ib tw-min-h-[44px] tw-px-4 text-black"
+        style={{width:"100%",
+          marginBottom:"1rem"
+        }}
         onClick={handleDisplay}
       >
         {isDisplayed ? "Displayed" : "Open hashtags menu"}
