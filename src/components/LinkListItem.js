@@ -2223,20 +2223,35 @@ style={{
         </div>
       )}
 
-      <div className="tw-flex tw-flex-row">
+      <div
+    style={{
+      display: "flex",
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "center",
+      justifyContent: "flex-start",
+      columnGap: "1rem",
+      rowGap: "0.25rem",
+      width: "100%",
+      height: "auto",
+      whiteSpace: "normal",
+      wordBreak: "normal",
+      overflowWrap: "normal"
+    }}
+  >
         {props.signup.signup === true ? (
-          <div>
+          <div style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
             <Link
               className="tw-inline-block tw-pointer-events-auto tw-mt-[2px]"
               to={`/edit/${props.id}`}
             >
-              <span className="" style={{ cursor: "pointer" }}>
+              <span className="" style={{ cursor: "pointer", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal" }}>
                 Edit link
               </span>
             </Link>
           </div>
         ) : (
-          <div>
+          <div style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
             <Link
               className="tw-inline-block tw-pointer-events-none tw-mt-[2px]"
               to={`/edit/${props.id}`}
@@ -2246,11 +2261,11 @@ style={{
           </div>
         )}
         {isityt2(props.Url) && (
-          <div>
+          <div style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
             <span
               // id="playinplaceid"
-              className="tw-inline-block tw-ml-[1rem] tw-mt-[2px]"
-              style={{ cursor: "pointer" }}
+              className="tw-inline-block tw-mt-[2px]"
+              style={{ cursor: "pointer", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal" }}
               title={props.Url}
               onClick={(event) =>
                 playInPlaceVideo(props.id, props.Url, frequency, event)
@@ -2261,8 +2276,8 @@ style={{
           </div>
         )}
         {props.signup.signup === true ? (
-          <span className="bg-light-orange- height48- tw-h-[26px] tw-flex tw-flex-row tw-justify-between tw-items-center tw-flex-wrap">
-            {props.rt !== "readonly" && <span className="tw-inline-block margin-left-11- margin-right-1- height14x- flexrowzv-">
+          <span style={{ display: "contents" }}>
+            {props.rt !== "readonly" && <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
               <input
                 type="checkbox"
                 id={"delete%" + props.id}
@@ -2271,7 +2286,7 @@ style={{
                 onChange={(event) => handleCheckboxDelete(event)}
                 title="click to delete the url"
                 className="tw-inline-block margin-top-1x- margin-left-n-14x- tw-mt-[4px] tw-pointer-events-auto"
-                style={{ visibility: "hidden" }}
+                style={{ display: "none", visibility: "hidden" }}
               />
               <label
                 title="This will remove this link from your list."
@@ -2282,9 +2297,9 @@ style={{
               </label>
             </span>}
 
-            <span className="tw-inline-block margin-right-1">
+            <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
               <input
-                style={{ cursor: "pointer", visibility: "hidden" }}
+                style={{ cursor: "pointer", display: "none", visibility: "hidden" }}
                 checked={Number(props.showpublic) === 1 ? "" : "checked"}
                 type="checkbox"
                 id={"private%" + props.id}
@@ -2312,7 +2327,7 @@ style={{
               </label>
             </span>
 
-            <span className="tw-inline-block flexrowzv- margin-left-11xy- margin-top-2x- margin-right-1 tw-mt-[1px]">
+            <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
               <span
                 className="tw-inline-block tw-cursor-default"
                 title="The number of users who have viewed the link."
@@ -2329,7 +2344,7 @@ style={{
               </span>
             </span>
 
-            <span className="tw-inline-block flexrowzv- margin-right-1">
+            <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
               <span
                 ref={myRef2}
                 className={`ib font-weight-900- margin-left-11xy1- cursor-pointer margin-top-2x0- margin-top-1zx`}
@@ -2352,7 +2367,7 @@ style={{
               </span>
             </span>
             {props.rt !== "readonly" ? (
-              <span className="tw-inline-block flexrowzv- margin-top-2x-">
+              <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
                 <span
                   ref={myRef3}
                   className={`ib font-weight-900- margin-left-11xy1- cursor-pointer margin-top-1zx`}
@@ -2376,8 +2391,8 @@ style={{
             ) : null}
           </span>
         ) : (
-          <span className="bg-light-orange- height48- tw-h-[26px] tw-flex tw-flex-row tw-justify-between tw-items-center tw-flex-wrap">
-            <span className="tw-inline-block margin-left-11- margin-right-1- height14x- flexrowzv-">
+          <span style={{ display: "contents" }}>
+            <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
               {/* <span className="tw-inline-block">
               Remove link:&nbsp;
             </span> */}
@@ -2389,7 +2404,7 @@ style={{
                 onChange={handleCheckboxDelete}
                 title="click to delete the url"
                 className="tw-inline-block margin-top-1x- margin-left-n-14x- tw-mt-[4px] tw-pointer-events-none"
-                style={{ visibility: "hidden" }}
+                style={{ display: "none", visibility: "hidden" }}
               />
               <label
                 className="tw-inline-block cursor-pointer- tw-pointer-events-none margin-bottom-1x-"
@@ -2399,9 +2414,9 @@ style={{
               </label>
             </span>
 
-            <span className="tw-inline-block margin-right-1">
+            <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
               <input
-                style={{ cursor: "pointer", visibility: "hidden" }}
+                style={{ cursor: "pointer", display: "none", visibility: "hidden" }}
                 checked={!!props.showpublic ? "" : "checked"}
                 type="checkbox"
                 id={"private%" + props.id}
@@ -2426,7 +2441,7 @@ style={{
               </label>
             </span>
 
-            <span className="tw-inline-block flexrowzv- margin-left-11xy- margin-top-2x- margin-right-1 tw-mt-[1px]">
+            <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
               <span
                 className="tw-inline-block tw-cursor-default"
                 title="The number of users who have viewed the link."
@@ -2443,7 +2458,7 @@ style={{
               </span>
             </span>
 
-            <span className="tw-inline-block flexrowzv- margin-right-1">
+            <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
               <span
                 ref={myRef2}
                 className={`ib font-weight-900- margin-left-11xy1- cursor-pointer margin-top-2x0 pointereventsnone- margin-top-1zx`}
@@ -2472,7 +2487,7 @@ style={{
 
 
 
-              <span className="tw-inline-block flexrowzv- margin-right-1">
+              <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
                 {showIWantThisLink && (
                 <span
                   ref={myRef2}
@@ -2493,7 +2508,7 @@ style={{
             )}
 
             {props.rt !== "readonly" ? (
-              <span className="tw-inline-block flexrowzv- margin-top-2x-">
+              <span style={{ display: "inline-block", flex: "0 0 auto", whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", maxWidth: "100%", width: "auto", height: "auto", margin: 0 }}>
                 <span
                   ref={myRef3}
                   className={`ib font-weight-900- margin-left-11xy1- cursor-pointer margin-top-1zx`}
