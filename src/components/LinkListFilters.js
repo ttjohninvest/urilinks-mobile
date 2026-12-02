@@ -3254,8 +3254,8 @@ const source =
       className={`ib width100 button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55`}
       style={{
         outline: "none",
-        paddingTop:"0.5rem",
-        paddingBottom:"0.5rem",
+        //paddingTop:"0.5rem",
+        //paddingBottom:"0.5rem",
       }}
       onClick={() => search()}
       title="Searches to find entered term. A partial search term is ok. For example if you are searching for elephant, you may enter elep as the term and it will find elephant or elephants"
@@ -3287,7 +3287,7 @@ const source =
   </div> */}
 
   <div
-    className={`margin-left-11 border5-`}
+    className={``}
     style={{
       marginTop: "0",
       marginBottom: "0",
@@ -3299,6 +3299,7 @@ const source =
       style={{
         paddingTop: "0.5rem",
         paddingBottom: "0.5rem",
+        width:"100%"
       }}
       value={sortBy}
       onChange={onSortChange}
