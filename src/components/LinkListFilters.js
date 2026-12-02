@@ -3221,167 +3221,160 @@ const source =
                 className=""
               >
                 {isMobile() === true ? (
-                  <div className="tw-flex tw-flex-col tw-justify-start border5-">
-                    <div className="border5-">
-                      <input
-                        title="Please type or paste in what you want to find. You may enter it full or partially like this Elep for Elephant and it will find everything that starts with Elep."
-                        placeholder="Search for link/s field"
-                        autoFocus
-                        id="termid"
-                        className={`margin-left-11 width325 searchinput`}
-                        //className={`width325 searchinput`}
-                        type="text"
-                        //value={this.state.dv}
-                        //onChange={(e) => this.setState({ searchTerm: e.target.value })}
-                        //onChange={(e) => setSearchTerm(e.target.value)}
-                        onKeyDown={handleKeyPress}
-                      />
-                    </div>
-
-                    <div
-                      className={`margin-right-1 margin-left-11 margin-top-1 border5-`}
-                    >
-                      <button
-                        id="buttonid"
-                        className={`ib ${isMobile() === true ? "width325" : ""} button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55`}
-                        style={{ outline: "none" }}
-                        //className="b1x1 tw-no-underline tw-text-[white] tw-block tw-cursor-pointer outline-none"
-
-                        //onClick={this.search}
-                        onClick={() => search()}
-                        ////title="Searches to find entered term through the previously selected list which will appear in copper color."
-                        title="Searches to find entered term. A partial search term is ok. For example if you are searching for elephant, you may enter elep as the term and it will find elephant or elephants"
-                      >
-                        Search
-                      </button>
-                    </div>
-
-                    <div
-                      className={`margin-right-1 margin-left-11 margin-top-1 border5-`}
-                    >
-                      <button
-                        id="buttonid2"
-                        className={`${isMobile() === true ? "width325" : ""} button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55`}
-                        style={{ visibility: "hidden", outline: "none" }}
-                        //className="b1x1 tw-no-underline tw-text-[white] tw-block tw-cursor-pointer outline-none"
-
-                        //onClick={this.search}
-                        onClick={() => search2()}
-                        ////title="Searches to find entered term through the previously selected list which will appear in copper color."
-                        title="Searches to find entered term. A partial search term is ok. For example if you are searching for elephant, you may enter elep as the term and it will find elephant or elephants"
-                      >
-                        Search
-                      </button>
-                    </div>
-
-                    <div
-                      className={`margin-top-n-1z margin-left-11 border5- margin-top-1`}
-                    >
-                      <select
-                        id="mode"
-                        className="select outline-none borderRadius55"
-                        style={{
-                          paddingTop: "0.5rem",
-                          paddingBottom: "0.5rem",
-                        }}
-                        //value={this.state.sortBy}
-                        value={sortBy}
-                        //value={this.props.filters.sortBy}
-                        //value={window.localStorage.getItem("sortBy")}
-
-                        onChange={onSortChange}
-                        title="Select one of these before pressing the search button. Hash Tag is the mode for searching through all of the hashtags, Link Text is the mode for searching through all of the link texts, Note Text is the mode for searching through all of the note texts"
-                      >
-                        <optgroup label="Find:">
-                          <option value="hashtag" title="search by hash tag">
-                            Hashtag Search
-                          </option>
-
-                          <option
-                            //selected
-                            value="description"
-                            title="search through the uri/url link texts"
-                          >
-                            Link Text Search
-                          </option>
-
-                          <option
-                            value="notetext"
-                            title="search through the notes"
-                          >
-                            Note Text Search
-                          </option>
-                        </optgroup>
-                        <optgroup label="Link Updates:">
-                          <option
-                            value="date"
-                            title="Results appear in date and time descending order"
-                          >
-                            Date And Time Sort (Descending Order) Default
-                          </option>
-                        </optgroup>
-                        <optgroup label="Popularity:">
-                          {/* <option className="tw-inline-block"
-                            style={{
-                              borderBottom: "1px solid #dee2e6",
-                              margin: "0.5rem 0",
-                            }}
-                          ></option> */}
-                          <option
-                            value="views"
-                            title="sort views into descending order"
-                          >
-                            Views Sort (Descending Order)
-                          </option>
-                          <option
-                            value="likes"
-                            title="sort likes into descending order"
-                          >
-                            Likes Sort (Descending Order)
-                          </option>
-                          <option value="star" title="show your top ten">
-                            Star (My Top Twenty)
-                          </option>
-                        </optgroup>
-                        {/* <optgroup label="Ads">
-                          <option value="ads" title="show ads that exist">
-                            Ads (Affiliate Link is Present)
-                          </option>
-                          <option
-                            value="adsalpha"
-                            title="show ads in descending order"
-                          >
-                            Ads (Alphabetical Order)
-                          </option>
-                        </optgroup> */}
-                        <optgroup label="Show products for Sale">
-                          <option
-                            value="productsalpha"
-                            title="show products in alphbetical order"
-                          >
-                            Products (Alphabetical Order)
-                          </option>
-                        </optgroup>
-                      </select>
-                    </div>
-                    <HashTagsButton
-  changeSortBy={changeSortBy}
-  search={search}
-  setSortBy={setSortBy}
-  setOpenHt={(value) => {
-    setOpenHt(value);
+                <div
+  className="tw-flex tw-flex-col tw-justify-start border5-"
+  style={{
+    rowGap: "1rem",
+    paddingTop: "1rem",
+    paddingBottom: "1rem",
   }}
-/>
-                    {/* <button className="tw-inline-block tw-ml-[1rem] button-2" onClick={seeHashTags} title="See hashtags">See Hashtags</button> */}
-                    {/* {isForm3Open && (
-                      <div></div>
-                      // <SeeHashTagsPage
-                      //   changeSortBy={changeSortBy}
-                      //   isForm3Open={isForm3Open}
-                      //   handleClose3={handleClose3}
-                      // />
-                    )} */}
-                  </div>
+>
+  <div className="border5-">
+    <input
+      title="Please type or paste in what you want to find. You may enter it full or partially like this Elep for Elephant and it will find everything that starts with Elep."
+      placeholder="Search for link/s field"
+      autoFocus
+      id="termid"
+      className={`margin-left-11 width325 searchinput`}
+      type="text"
+      onKeyDown={handleKeyPress}
+    />
+  </div>
+
+  <div
+    className={`margin-right-1 margin-left-11 border5-`}
+    style={{
+      marginTop: "0",
+      marginBottom: "0",
+    }}
+  >
+    <button
+      id="buttonid"
+      className={`ib ${isMobile() === true ? "width325" : ""} button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55`}
+      style={{
+        outline: "none",
+      }}
+      onClick={() => search()}
+      title="Searches to find entered term. A partial search term is ok. For example if you are searching for elephant, you may enter elep as the term and it will find elephant or elephants"
+    >
+      Search
+    </button>
+  </div>
+
+  <div
+    className={`margin-right-1 margin-left-11 border5-`}
+    style={{
+      display: "none",
+    }}
+  >
+    <button
+      id="buttonid2"
+      className={`${isMobile() === true ? "width325" : ""} button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55`}
+      style={{
+        visibility: "hidden",
+        outline: "none",
+      }}
+      onClick={() => search2()}
+      title="Searches to find entered term. A partial search term is ok. For example if you are searching for elephant, you may enter elep as the term and it will find elephant or elephants"
+    >
+      Search
+    </button>
+  </div>
+
+  <div
+    className={`margin-left-11 border5-`}
+    style={{
+      marginTop: "0",
+      marginBottom: "0",
+    }}
+  >
+    <select
+      id="mode"
+      className="select outline-none borderRadius55"
+      style={{
+        paddingTop: "0.5rem",
+        paddingBottom: "0.5rem",
+      }}
+      value={sortBy}
+      onChange={onSortChange}
+      title="Select one of these before pressing the search button. Hash Tag is the mode for searching through all of the hashtags, Link Text is the mode for searching through all of the link texts, Note Text is the mode for searching through all of the note texts"
+    >
+      <optgroup label="Find:">
+        <option value="hashtag" title="search by hash tag">
+          Hashtag Search
+        </option>
+
+        <option
+          value="description"
+          title="search through the uri/url link texts"
+        >
+          Link Text Search
+        </option>
+
+        <option
+          value="notetext"
+          title="search through the notes"
+        >
+          Note Text Search
+        </option>
+      </optgroup>
+
+      <optgroup label="Link Updates:">
+        <option
+          value="date"
+          title="Results appear in date and time descending order"
+        >
+          Date And Time Sort (Descending Order) Default
+        </option>
+      </optgroup>
+
+      <optgroup label="Popularity:">
+        <option
+          value="views"
+          title="sort views into descending order"
+        >
+          Views Sort (Descending Order)
+        </option>
+
+        <option
+          value="likes"
+          title="sort likes into descending order"
+        >
+          Likes Sort (Descending Order)
+        </option>
+
+        <option value="star" title="show your top ten">
+          Star (My Top Twenty)
+        </option>
+      </optgroup>
+
+      <optgroup label="Show products for Sale">
+        <option
+          value="productsalpha"
+          title="show products in alphbetical order"
+        >
+          Products (Alphabetical Order)
+        </option>
+      </optgroup>
+    </select>
+  </div>
+
+  <div
+    style={{
+      marginTop: "0",
+      marginBottom: "0",
+    }}
+  >
+    <HashTagsButton
+      changeSortBy={changeSortBy}
+      search={search}
+      setSortBy={setSortBy}
+      setOpenHt={(value) => {
+        setOpenHt(value);
+      }}
+    />
+  </div>
+</div>
                  ) : <div></div>
                 
                 // (
