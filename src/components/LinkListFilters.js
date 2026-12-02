@@ -3242,17 +3242,20 @@ const source =
   </div>
 
   <div
-    className={`margin-right-1 margin-left-11 border5-`}
+    className={``}
     style={{
       marginTop: "0",
       marginBottom: "0",
+      
     }}
   >
     <button
       id="buttonid"
-      className={`ib ${isMobile() === true ? "width325" : ""} button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55`}
+      className={`ib width100 button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55`}
       style={{
         outline: "none",
+        paddingTop:"0.5rem",
+        paddingBottom:"0.5rem",
       }}
       onClick={() => search()}
       title="Searches to find entered term. A partial search term is ok. For example if you are searching for elephant, you may enter elep as the term and it will find elephant or elephants"
@@ -3261,25 +3264,27 @@ const source =
     </button>
   </div>
 
-  <div
-    className={`margin-right-1 margin-left-11 border5-`}
+  {/* <div
+    className={``}
     style={{
       display: "none",
     }}
   >
     <button
       id="buttonid2"
-      className={`${isMobile() === true ? "width325" : ""} button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55`}
+      className={`width100 button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55`}
       style={{
         visibility: "hidden",
         outline: "none",
+        paddingTop:"0.5rem",
+        paddingBottom:"0.5rem",
       }}
       onClick={() => search2()}
       title="Searches to find entered term. A partial search term is ok. For example if you are searching for elephant, you may enter elep as the term and it will find elephant or elephants"
     >
       Search
     </button>
-  </div>
+  </div> */}
 
   <div
     className={`margin-left-11 border5-`}
