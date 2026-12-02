@@ -4,7 +4,7 @@ const BasicIframe = (props) => {
   return (
     <div
   style={{
-    width: "calc(100% - 2rem)",
+    width: "calc(100% - 1rem)",
     aspectRatio: "16 / 9",
     marginTop: "14px",
     //marginLeft: "1rem",
@@ -13,15 +13,7 @@ const BasicIframe = (props) => {
     overflow: "hidden"
   }}
 >
-    {/* // <div
-    //   style={{
-    //     width: "100%",
-    //     aspectRatio: "16 / 9",
-    //     marginTop: "14px",
-    //     borderRadius: "10px",
-    //     overflow: "hidden"
-    //   }}
-    // > */}
+ 
       <iframe
         style={{
           width: "100%",
