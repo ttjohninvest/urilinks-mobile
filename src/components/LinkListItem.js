@@ -2141,7 +2141,8 @@ style={{
     className="tw-rounded-[10px]"
  
     style={{
-  width: "calc(100% + 1rem)",
+  //width: "calc(100% + 1rem)",
+  width: "100%",
   maxWidth: "none",
   height: "auto",
   display: "block"
