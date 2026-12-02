@@ -2943,41 +2943,49 @@ const source =
                     <span>
                       <div className="">
                         {readonly === false && (
-                          <div className="tw-flex tw-flex-row">
-                            <fieldset className="tw-flex tw-flex-col tw-pb-[1rem]-">
-                              <legend>Your Link:</legend>
-                              <div className="tw-text-[1rem]">
-                                <a
-                                  href="#"
-                                  ref={textAreaRef}
-                                  className={`ib nounderline pointereventsnone borderradius55 ${isMobile() === false ? "" : "width295"}`}
-                                  title="For another person to see your content, share anywhere a sharable link is accepted like instagram profile, youtube comment, facebook or email"
-                                  style={{
-                                    textDecoration: "none",
-                                    color: "black",
-                                    //paddingTop: "0.5rem",
-                                    //paddingBottom: "0.5rem",
-                                  }}
-                                >
-                                  {` ${baseUrl}+"/dashboard?signup=0&x=readonly&source=shared&id=`}
-                                  {props.uid}
-                                </a>
-                              </div>
-                              <div className="">
-                                <CopyButton2
-                                  readonly={readonly}
-                                  accountpagename={
-                                    !!props.auth.uid === true &&
-                                    firebase.auth().currentUser
-                                      ? firebase.auth().currentUser
-                                          .displayName || "John"
-                                      : "John"
-                                  }
-                                  textToCopy={`${baseUrl}/dashboard?signup=0&x=readonly&source=shared&id=${props.uid}`}
-                                />
-                              </div>
-                            </fieldset>
-                          </div>
+                          <div
+  className="tw-flex tw-flex-row"
+  style={{
+    marginLeft: "1rem",
+    marginTop: "1rem",
+    marginBottom: "1rem",
+  }}
+>
+  <fieldset className="tw-flex tw-flex-col tw-pb-[1rem]-">
+    <legend>Your Link:</legend>
+
+    <div className="tw-text-[1rem]">
+      <a
+        href="#"
+        ref={textAreaRef}
+        className={`ib nounderline pointereventsnone borderradius55 ${isMobile() === false ? "" : "width295"}`}
+        title="For another person to see your content, share anywhere a sharable link is accepted like instagram profile, youtube comment, facebook or email"
+        style={{
+          textDecoration: "none",
+          color: "black",
+          //paddingTop: "0.5rem",
+          //paddingBottom: "0.5rem",
+        }}
+      >
+        {` ${baseUrl}+"/dashboard?signup=0&x=readonly&source=shared&id=`}
+        {props.uid}
+      </a>
+    </div>
+
+    <div className="">
+      <CopyButton2
+        readonly={readonly}
+        accountpagename={
+          !!props.auth.uid === true &&
+          firebase.auth().currentUser
+            ? firebase.auth().currentUser.displayName || "John"
+            : "John"
+        }
+        textToCopy={`${baseUrl}/dashboard?signup=0&x=readonly&source=shared&id=${props.uid}`}
+      />
+    </div>
+  </fieldset>
+</div>
                         )}
                       </div>
                     </span>
