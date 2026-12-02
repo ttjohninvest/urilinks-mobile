@@ -906,7 +906,7 @@ const InfiniteScrollNew = (props) => {
                 <div
                   id={link.id}
                   key={link.id}
-                  className="border-bottom-1t padding-left-1t- padding-top-1t tw-pt-[0.5rem]"
+                  className="border-bottom-1t padding-left-1t- padding-top-1t tw-pt-[0.5rem] margin-right-1"
                 >
                   <LinkListItem
                     sessionRemoveLink={sessionRemoveLink}
