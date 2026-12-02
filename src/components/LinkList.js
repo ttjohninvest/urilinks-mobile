@@ -1082,7 +1082,7 @@ console.log("ALL LINKS DEBUG =", JSON.stringify({
 
             <StickyFixed>
               <div
-                className="border-red tw-ml-[1rem] margin-top-n-1u tw-flex tw-flex-row tw-flex-nowrap"
+                className="border-red margin-top-n-1u tw-flex tw-flex-row tw-flex-nowrap"
                 style={{ zIndex: 99 }}
               >
             
@@ -1221,7 +1221,7 @@ console.log("ALL LINKS DEBUG =", JSON.stringify({
             <div id="forvideo"></div>
 
                       <div className="border-left-5">
-                        <div id="before-link-summary-id" className="tw-mb-[1rem]"></div>
+                        <div id="before-link-summary-id" className="tw-mb-[1rem]-"></div>
 
                         <div
                         //ref={scrollContainerRef}
