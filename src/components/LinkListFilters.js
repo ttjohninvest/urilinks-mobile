@@ -2945,7 +2945,7 @@ const source =
              
                 <div className="tw-ml-[1rem] tw-mb-[1rem] tw-flex tw-flex-col"
                  style={{
-                    marginTop: isDemo === true ? "-1rem" : undefined,
+                    marginTop: readonly === true ? "-1rem" : undefined,
                   }}
                 >
                   {!!props.auth.uid === true && (
