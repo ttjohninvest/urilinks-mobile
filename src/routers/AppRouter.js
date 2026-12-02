@@ -107,7 +107,14 @@ console.log("LoginPage details =", JSON.stringify(LoginPage));
           <Route
             exact
             path="/login"
-            render={(routeProps) => <LoginPage {...routeProps} />}
+            render={(routeProps) => <div style={{
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+  alignItems: "center",
+  minHeight: "100vh",
+  boxSizing: "border-box",
+}}><LoginPage {...routeProps} /></div>}
           />
 
           {console.log("ABOUT TO RENDER PRIVATE ROUTE")}
