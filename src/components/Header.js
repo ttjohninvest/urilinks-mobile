@@ -1847,9 +1847,14 @@ console.log(
                   {ni !== "1" && ni !== "2" && ni !== "3" && (
                     <Link
                       id="termsandprivacy"
-                      className="tw-no-underline button-2"
+                      className="ib tw-no-underline button-2"
                       to="/termsandprivacy"
                       target="_blank"
+
+                      style={{
+                        marginLeft:"-1rem"
+                      }}
+
                     >
                       <span
                         className="button-2"
