@@ -2570,7 +2570,9 @@ style={{
         style={{ backgroundColor: "#ffffff", color: "#000000" }}
       >
         {!!props.addescription === true ? (
-          <div className="tw-flex tw-flex-row tw-items-center tw-flex-wrap">
+          <div className="tw-flex tw-flex-row tw-items-center tw-flex-wrap"
+          style={{ marginRight: "1rem" }}
+          >
             <span style={{ color: "#000000", backgroundColor: "#ffffff" }}>
               See what{" "}
               {props.signup.signup === true && currentUser
