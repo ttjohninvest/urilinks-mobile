@@ -2700,10 +2700,10 @@ const source =
           >
             <div className="flexcol3-">
               <div
-                className={`ib- padding-left-n-x ${isMobile() === true ? "fleur-de-leah-regular2- text-size-10-" : "fleur-de-leah-regular- text-size-10-"}`}
-                title="Welcome to entertainment console; Internet Links Organizer Dashboard's Home Page (Helping Homeless Families). Please press friendly login to sign up."
+                className={`tw-mx-4`}
+                title="upload, organize, and share bookmarks/links"
               >
-                upload, organize, view and share bookmarks/links
+                upload, organize, and share links
                 {/* Use with browser bookmarks to organize and visit links and chat with users you are following and ones following you. */}
               </div>
             </div>
