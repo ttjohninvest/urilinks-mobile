@@ -2943,12 +2943,12 @@ const source =
                     <span>
                       <div className="">
                         {readonly === false && (
-                          <div
+                         <div
   className="tw-flex tw-flex-row"
   style={{
-    marginLeft: "1rem",
-    marginTop: "1rem",
-    marginBottom: "1rem",
+    marginLeft: "-1rem",
+    marginTop: "-1rem",
+    marginBottom: "-1rem",
   }}
 >
   <fieldset className="tw-flex tw-flex-col tw-pb-[1rem]-">
