@@ -2067,6 +2067,15 @@ const playInPlaceVideo = (id, Url, frequency, event) => {
       ) : (
         <div>
           <div
+
+  style={{
+    position: "relative",
+    display: "block",
+    width: "100%",
+    boxSizing: "border-box",
+  }}
+>
+          {/* <div
             style={{
               // width:"100px",
               // height:"50px",
@@ -2075,7 +2084,7 @@ const playInPlaceVideo = (id, Url, frequency, event) => {
               position: "relative",
               display: "inline-block",
             }}
-          >
+          > */}
             {!!props.yturl && (
               <div>
                 <div>
@@ -2111,12 +2120,17 @@ const playInPlaceVideo = (id, Url, frequency, event) => {
                <a
   ref={myRef2}
   className="tw-inline-block"
-  style={{
-    display: "block",
-    width: "calc(100% - 2rem)",
-    //marginLeft: "1rem",
-    marginRight: "0.5rem"
-  }}
+ 
+
+style={{
+  display: "block",
+  width: "calc(100% - 1rem)",
+  marginLeft: "0",
+  marginRight: "1rem"
+  
+}}
+
+
   href={props.Url}
   target="_blank"
   data-value={props.id}
@@ -2125,11 +2139,13 @@ const playInPlaceVideo = (id, Url, frequency, event) => {
   <img
     ref={divRef}
     className="tw-rounded-[10px]"
+ 
     style={{
-      width: "100%",
-      height: "auto",
-      display: "block"
-    }}
+  width: "calc(100% + 1rem)",
+  maxWidth: "none",
+  height: "auto",
+  display: "block"
+}}
     src={props.yturl}
   />
 </a>
