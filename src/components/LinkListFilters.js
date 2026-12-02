@@ -2927,7 +2927,11 @@ const source =
           <div className="middle-column mobile-column mobile-column-two" ref={mobileMiddleRef}>
             <div className="borderblue-">
               {isMobile() === true && (
-                <div className="tw-inline-block tw-ml-[1rem] tw-mb-[1rem]">
+                <div className="tw-inline-block tw-ml-[1rem] tw-mb-[1rem]"
+                 style={{
+                   display: readonly === true ? "none" : undefined,
+                 }}          
+                >
                   {/* {props.links.length === 1
                     ? "1 link is displayed."
                     : `${props.links.length} links are displayed.`} */}
