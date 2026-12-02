@@ -3220,7 +3220,7 @@ const source =
                 //id="before-before-link-summary-id"
                 className=""
               >
-                {isMobile() === true ? (
+                
                 <div
   className="tw-flex tw-flex-col tw-justify-start border5-"
   style={{
@@ -3229,13 +3229,24 @@ const source =
     paddingBottom: "1rem",
   }}
 >
-  <div className="border5-">
+  <div
+    className="margin-left-11"
+    style={{
+      marginRight: "1rem",
+    }}
+  >
     <input
       title="Please type or paste in what you want to find. You may enter it full or partially like this Elep for Elephant and it will find everything that starts with Elep."
       placeholder="Search for link/s field"
       autoFocus
       id="termid"
-      className={`margin-left-11 width325 searchinput`}
+      className="searchinput"
+      style={{
+        width: "100%",
+        boxSizing: "border-box",
+        marginLeft: "0",
+        marginRight: "0",
+      }}
       type="text"
       onKeyDown={handleKeyPress}
     />
@@ -3382,290 +3393,7 @@ const source =
     />
   </div>
 </div>
-                 ) : <div></div>
                 
-                // (
-                //   <div>
-                //     <div
-                //       className={`tw-flex tw-flex-wrap tw-items-center tw-gap-4 tw-mb-4 tw-ml-[1rem] ${rt === "readonly" ? "margin-top-145" : ""}`}
-                //       style={{
-                //         columnGap: "1rem",
-                //         rowGap: "1rem",
-                //         marginBottom: "1rem",
-                //       }}
-                //     >
-                //       <div className="">
-                //         <input
-                //           title="Please type or paste in what you want to find. You may enter it full or partially like this Elep for Elephant and it will find everything that starts with Elep."
-                //           placeholder={
-                //             selectedSearchMode !== "alllinks"
-                //               ? "Search for link/s field"
-                //               : ""
-                //           }
-                //           autoFocus
-                //           id="termid"
-                //           disabled={selectedSearchMode === "alllinks"}
-                //           className="width400 searchinput tw-min-h-[44px]"
-                //           //className={`width325 searchinput`}
-                //           type="text"
-                //           //value={this.state.dv}
-                //           //onChange={(e) => this.setState({ searchTerm: e.target.value })}
-
-                //           //onChange={(e) => setSearchTerm(e.target.value)}
-                //           //onKeyDown={handleKeyPress}
-                //           onKeyDown={(e) => {
-                //             if (e.key === "Enter") {
-                //               search();
-                //             }
-                //           }}
-                //         />
-                //       </div>
-
-                //       <div
-                //         className="tw-flex tw-flex-row tw-flex-wrap tw-items-center tw-gap-4"
-                //         style={{ columnGap: "1rem", rowGap: "1rem", marginTop:"1rem" }}
-                //       >
-                //         <div
-                //           //className=`margin-left-11 ${this.isMobile()?"margin-right-1"`
-                //           className=""
-                //         >
-                //           <button
-                //             id="buttonid"
-                //             //className="button-3- button-2 button--link- ib- text-size-3- tw-text-[white] cursor-pointer tw-font-bold borderRadius55"
-                //             className="ib button-2 color-white-1 cursor-pointer font-weight-bold borderRadius55 tw-min-h-[44px] tw-px-4"
-                //             style={{ outline: "none" }}
-                //             //onClick={this.search}
-                //             onClick={() => search()}
-                //             //title="Searches to find entered term through the previously selected list which will appear in copper color."
-                //             title="Searches to find entered term. A partial search term is ok. For example if you are searching for elephant, you may enter elep as the term and it will find elephant or elephants"
-                //           >
-                //             Search
-                //           </button>
-                //         </div>
-
-                //         <HashTagsButton
-                //           changeSortBy={changeSortBy}
-                //           // onSortChange2 = {onSortChange2}
-                //           search={search}
-                //           setSortBy={setSortBy}
-                //           //setOpenHt={setOpenHt}
-                //           setOpenHt={(value) => {
-                //             console.log("OPEN TAGS BUTTON CALLED =", value);
-                //             setOpenHt(value);
-                //           }}
-                //         />
-                //       </div>
-                //     </div>
-                //     <div>
-                //       <select
-                //         //defaultValue="alllinks"
-                //         id="mode"
-                //         className="font-light select outline-none borderRadius55 tw-ml-[1rem]  tw-min-h-[44px] width400"
-                //         style={{
-                //           paddingTop: "0.5rem",
-                //           paddingBottom: "0.5rem",
-                //           marginTop:"1rem",
-                //           //width:"100%"
-                //           //height:"800px"
-                //         }}
-                //         ////value={this.state.sortBy}
-                //         //value={sortBy}
-                //         value={selectedSearchMode}
-                //         //value={this.props.filters.sortBy}
-                //         //value={window.localStorage.getItem("sortBy")}
-
-                //         onChange={onSortChange}
-                //         title="Select one of these before pressing the search button. Hash Tag is the mode for searching through all of the hashtags, Link Text is the mode for searching through all of the link texts, Note Text is the mode for searching through all of the note texts"
-                //       >
-                //         <optgroup label="Find:">
-                //           <option value="alllinks">
-                //             &nbsp;✓ &nbsp;All Links
-                //           </option>
-                //         </optgroup>
-
-                //         <optgroup label="Search:">
-                //           <option value="hashtag" title="search by hash tag">
-                //             &nbsp;✓ &nbsp;Hashtag Search
-                //           </option>
-
-                //           <option
-                //             //selected
-                //             className="font-light"
-                //             value="description"
-                //             title="search through the uri/url link texts"
-                //           >
-                //             &nbsp;✓ &nbsp;Link Text Search
-                //           </option>
-
-                //           <option
-                //             value="notetext"
-                //             title="search through the notes"
-                //           >
-                //             &nbsp;✓ &nbsp;Note Text Search
-                //           </option>
-                //         </optgroup>
-                //         <optgroup label="Link Updates:">
-                //           <option
-                //             value="date"
-                //             title="Results appear in date and time descending order"
-                //           >
-                //             &nbsp;✓ &nbsp;Date And Time Sort (Descending Order)
-                //             Default
-                //           </option>
-                //         </optgroup>
-                //         <optgroup label="Popularity:">
-                //           <option
-                //             value="views"
-                //             title="sort views into descending order"
-                //           >
-                //             &nbsp;✓ &nbsp;Views Sort (Descending Order)
-                //           </option>
-                //           <option
-                //             value="likes"
-                //             title="sort likes into descending order"
-                //           >
-                //             &nbsp;✓ &nbsp;Likes Sort (Descending Order)
-                //           </option>
-                //           <option value="star" title="show your top ten">
-                //             &nbsp;✓ &nbsp;Star (My Top Twenty)
-                //           </option>
-                //         </optgroup>
-                //         {/* <optgroup label="Ads">
-                //           <option value="ads" title="show ads that exist">
-                //             Ads (Affiliate Link is Present)
-                //           </option>
-                //           <option
-                //             value="adsalpha"
-                //             title="show ads in descending order"
-                //           >
-                //             Ads (Alphabetical Order)
-                //           </option>
-                //         </optgroup> */}
-                //         <optgroup label="Show products for Sale">
-                //           <option
-                //             value="productsalpha"
-                //             title="show products in alphbetical order"
-                //           >
-                //             &nbsp;✓ &nbsp;Products (Alphabetical Order)
-                //           </option>
-                //         </optgroup>
-                //         <optgroup label="Show public links or private links">
-                //           <option value="showpublic" title="show public links">
-                //             &nbsp;✓ &nbsp;Show public links
-                //           </option>
-                //           <option
-                //             value="showprivate"
-                //             title="show private links"
-                //           >
-                //             &nbsp;✓ &nbsp;Show private links
-                //           </option>
-                //         </optgroup>
-                //       </select>
-                //       {z10 !== null && (
-                //         <div className="tw-flex tw-flex-row">
-                //           {/* {!!isFollower !== true &&  <FollowButton />} */}
-                //           {!!isFollowing === true &&
-                //           isFollowing === "is not following" ? ( //was isFollowing !== "is following"
-                //             <div className="tw-flex tw-flex-row">
-                //               <FollowButton
-                //                 displayName={dn}
-                //                 signup={props.signup}
-                //                 demonstration={demonstration}
-                //               />
-                //             </div>
-                //           ) : !!isFollowing === true &&
-                //             isFollowing === "is following" ? (
-                //             <div className="tw-flex tw-flex-row">
-                //               <UnFollowButton
-                //                 displayName={dn}
-                //                 signup={props.signup}
-                //                 demonstration={demonstration}
-                //               />
-                             
-                //               {/* <ChatButton
-                //                 id2={id2}
-                //                 id={id}
-                //                 name2={dn2}
-                //                 name1={dn}
-                //                 chatsetting={2}
-                //               /> */}
-                //               {/* <OnlineStatus userId={id} displayName={dn}/> */}
-                //             </div>
-                //           ) : null}
-
-                //           {((!!isFollower === true &&
-                //             isFollower === "is follower") ||
-                //             (!!isFollowing === true &&
-                //               isFollowing === "is following")) && (
-                //             <div className="tw-flex tw-flex-row tw-flex-nowrap tw-w-[100%]">
-                //               <span className="tw-inline-block">
-                //                 <ChatButton
-                //                   id2={id2}
-                //                   id={id}
-                //                   //name2={dn2}
-                //                   name2={
-                //                     (decrypt(z12, "125434") || "").split("@")[0]
-                //                   }
-                //                   name1={dn}
-                //                   chatsetting={2}
-                //                   signup={props.signup}
-                //                   demonstration={demonstration}
-                //                 /> 
-                //                 {console.log(
-                //                   "Start AI Chat Firebase UID =",
-                //                   firebase.auth().currentUser
-                //                     ? firebase.auth().currentUser.uid
-                //                     : "NO USER",
-                //                 )}
-                //                 <button
-                //                   className={`tw-ml-[1rem] tw-mt-[1rem] button-2 tw-inline-block ${demonstration && demonstration === "yes"?"pointereventsnone":"pointereventsauto"}`}
-                //                   // disabled={
-                //                   //   // !firebase.auth().currentUser ||
-                //                   //   // new URLSearchParams(
-                //                   //   //   window.location.search,
-                //                   //   // ).get("x") === "readonly"
-                                    
-                //                   // }
-                //                   disabled="disabled"
-                //                   onClick={() => setShowAIChat(true)}
-                //                   style={{display:"none"}}
-                //                 >
-                //                   Start ai chat
-                //                 </button>
-                //                 <button
-                //                   onClick={() => window.close()}
-                //                   className="tw-ml-[1rem] button-2"
-                //                   style={{display:"none"}}
-                //                 >
-                //                   Close this browser tab
-                //                 </button>
-                //                 {showAIChat && <AiChat />}
-                //               </span>
-                //               <span className="tw-inline-block">
-                //                 <OnlineStatus userId={id} displayName={dn} />
-                //               </span>
-                //             </div>
-                //           )}
-
-                //           {!!isFollower === true &&
-                //             isFollower === "is a follower of" && (
-                //               <EmailButton z10={z10} />
-                //             )}
-                //         </div>
-                //       )}
-                //     </div>
-
-                //     {/* {isForm3Open && (
-                //       <SeeHashTagsPage
-                //         changeSortBy={changeSortBy}
-                //         isForm3Open={isForm3Open}
-                //         handleClose3={handleClose3}
-                //       />
-                //     )} */}
-                //   </div>
-                // )
-                
-                }
               </div>
             </div>
 
