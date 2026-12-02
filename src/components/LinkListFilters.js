@@ -2937,14 +2937,14 @@ const source =
                       : props.links.length + " links are displayed"}
                 </div>
               )}
-              {isMobile() === true ? (
+             
                 <div className="tw-ml-[1rem] tw-mb-[1rem] tw-flex tw-flex-col">
                   {!!props.auth.uid === true && (
                     <span>
                       <div className="">
                         {readonly === false && (
                           <div className="tw-flex tw-flex-row">
-                            <fieldset className="tw-flex tw-flex-col tw-pb-[1rem] margin-bottom-1-">
+                            <fieldset className="tw-flex tw-flex-col tw-pb-[1rem]-">
                               <legend>Your Link:</legend>
                               <div className="tw-text-[1rem]">
                                 <a
@@ -2955,15 +2955,15 @@ const source =
                                   style={{
                                     textDecoration: "none",
                                     color: "black",
-                                    paddingTop: "0.5rem",
-                                    paddingBottom: "0.5rem",
+                                    //paddingTop: "0.5rem",
+                                    //paddingBottom: "0.5rem",
                                   }}
                                 >
                                   {` ${baseUrl}+"/dashboard?signup=0&x=readonly&source=shared&id=`}
                                   {props.uid}
                                 </a>
                               </div>
-                              <div className="margin-bottom-1-">
+                              <div className="">
                                 <CopyButton2
                                   readonly={readonly}
                                   accountpagename={
@@ -3070,151 +3070,7 @@ const source =
                     </div>
                   )}
                 </div>
-              ) : (
-                <div className="tw-flex tw-flex-col tw-mr-[1rem]">
-                  {!!props.auth.uid === true && (
-                    <div>
-                      <div
-                        className="tw-mb-[0.5rem]"
-                        //style={{ marginBottom: "1rem" }}
-                      >
-                        {readonly === false && (
-                          <div className="tw-flex tw-flex-row tw-items-center tw-flex-wrap">
-                            <div className="tw-flex tw-flex-row border-blue- tw-mt-[50px]">
-                              <div>
-                                <span
-                                  //href="#"
-                                  ref={textAreaRef}
-                                  className="tw-w-[695px] tw-inline-block tw-overflow-x-hidden tw-no-underline tw-pointer-events-none borderLightOrange tw-rounded-[5px] tw-whitespace-nowrap"
-                                  title="For another person to see your content, share anywhere a sharable link is accepted like instagram profile, youtube comment, facebook or email"
-                                  style={{
-                                    textDecoration: "none",
-                                    color: "black",
-                                    paddingTop: "0.15rem",
-                                    //paddingBottom: "0.15rem",
-                                    //paddingTop: "0.5rem",
-                                    //paddingBottom: "0.5rem"
-                                  }}
-                                >
-                                  {` ${baseUrl}/dashboard?signup=0&x=readonly&source=shared&id=`}
-                                  {props.uid}
-                                </span>
-                              </div>
-                              <div>
-                                <div className="tw-flex tw-flex-row">
-                                  <CopyButton3
-                                    readonly={readonly}
-                                    accountpagename={
-                                      !!props.auth.uid === true &&
-                                      firebase.auth().currentUser
-                                        ? firebase.auth().currentUser
-                                            .displayName || "John"
-                                        : "John"
-                                    }
-                                    textToCopy={`${baseUrl}/dashboard?signup=0&x=readonly&source=shared&id=${props.uid}`}
-                                  />
-
-                                  {readonly === false && <div></div>}
-                                </div>
-
-                                {/* {copySuccess} */}
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                  {!!props.auth.uid === false && (
-                    <div>
-                      <div className="tw-mb-[0.3rem]">
-                        {readonly === false && (
-                          <div className="tw-flex tw-flex-row tw-items-center tw-flex-wrap">
-                            <div className="">
-                              <div className="tw-flex tw-flex-row border-blue- tw-mt-[50px]">
-                                <div>
-                                  <span
-                                    //href="#"
-                                    ref={textAreaRef}
-                                    className="tw-w-[495px] tw-inline-block tw-overflow-x-hidden margin-topx- borderWidth2- tw-no-underline tw-pointer-events-none borderLightOrange tw-rounded-[5px] tw-whitespace-nowrap"
-                                    title="For another person to see your content, share anywhere a sharable link is accepted like instagram profile, youtube comment, facebook or email"
-                                    style={{
-                                      textDecoration: "none",
-                                      color: "black",
-                                      paddingTop: "0.5rem",
-                                      paddingBottom: "0.5rem",
-                                    }}
-                                  >
-                                    {` ${baseUrl}/dashboard?signup=0&x=readonly&source=shared&id=`}
-                                    {props.uid}
-                                  </span>
-                                </div>
-                                <CopyButton3
-                                  readonly={readonly}
-                                  accountpagename={
-                                    !!props.auth.uid === true &&
-                                    firebase.auth().currentUser
-                                      ? firebase.auth().currentUser
-                                          .displayName || "John"
-                                      : "John"
-                                  }
-                                  textToCopy={`${baseUrl}/dashboard?signup=0&x=readonly&source=shared&id=${props.uid}`}
-                                />
-                              </div>
-                              <div className="tw-flex tw-flex-row"></div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                  {console.log(
-                    "LinkListFilters.js, !!props.auth.uid =" + !!props.auth.uid,
-                  )}
-                  {console.log("LinkListFilters.js, rt =" + rt)}
-                  {!!props.auth.uid && id === null && rt !== "readonly" ? (
-                    <div className="">
-                      {console.log("LinkListFilters.js, not readonly")}
-                      <div
-                        id="before-before-link-summary-id"
-                        // className="tw-flex tw-flex-col tw-items-start tw-gap-4- tw-gap-0"
-                        className="tw-flex tw-flex-col tw-items-stretch tw-w-full tw-gap-0 tw-ml-[1rem]- tw-mr-[1rem]-"
-                      >
-                        {console.log(
-                          "AddALinkButton, GmailContacts should display",
-                        )}
-                        <AddALinkButton hideButton={true} />
-                        <div
-                          id="gmailcontents"
-                          style={{ width: "100%", minWidth: 0 }}
-                          className="tw-ml-[1rem] tw-mb-[1rem] tw-mt-0 tw-overflow-y-auto"
-                          style={{
-                            maxHeight: "300px",
-                            width: "calc(100% - 1rem)",
-                            minWidth: 0,
-                          }}
-                        >
-                          <GmailContacts hideButton={true} />
-                        </div>
-                      </div>
-
-                      {isFormOpen && (
-                        <div className="tw-mb-[1rem]">
-                          <SendEmailPage
-                            isreadonly={true}
-                            sharablelink={`Please click to see my links: ${baseUrl}/dashboard?signup=0&x=readonly&source=shared&id=${uid}`}
-                            uid={uid}
-                            isFormOpen={isFormOpen}
-                            handleClose={handleClose}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="tw-flex tw-flex-row"></div>
-                  )}
-                </div>
-              )}
+              
 
               <div
                 //id="before-before-link-summary-id"
