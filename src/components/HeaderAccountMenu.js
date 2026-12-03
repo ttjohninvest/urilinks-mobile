@@ -51,7 +51,7 @@ const HeaderAccountMenu = (props) => {
           style={{
     color: "white",
     position: "relative",
-    top: "2px"
+    top: "2px",
     marginLeft:"0.5rem"
   }}
         
