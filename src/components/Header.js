@@ -1775,37 +1775,37 @@ console.log(
                   !window.location.pathname.startsWith("/chat/") &&
                   new URLSearchParams(window.location.search).get(
                     "hideColumn1",
-                  ) !== "1" ? (
-                    <Link
-                      id="uploadbookmarksfile"
-                      className="tw-no-underline tw-pointer-events-auto button-2"
-                      to="/bookmarksmanager"
-                    >
-                      <span
-                        className="button-2"
-                        title="uploads bookmarks file that was previously exported from the browser. It must be less the 100kb in size."
-                      >
-                        🎺 upload bookmarks
-                      </span>
-                    </Link>
+                  ) !== "1" ? (<span></span>
+                    // <Link
+                    //   id="uploadbookmarksfile"
+                    //   className="tw-no-underline tw-pointer-events-auto button-2"
+                    //   to="/bookmarksmanager"
+                    // >
+                    //   <span
+                    //     className="button-2"
+                    //     title="uploads bookmarks file that was previously exported from the browser. It must be less the 100kb in size."
+                    //   >
+                    //     🎺 upload bookmarks
+                    //   </span>
+                    // </Link>
                   ) : ni === "1" || ni === "2" || ni === "3" ? (
                     <div></div>
                   ) : !window.location.pathname.startsWith("/chat/") &&
                     new URLSearchParams(window.location.search).get(
                       "hideColumn1",
-                    ) !== "1" ? (
-                    <Link
-                      id="uploadbookmarksfile"
-                      className="tw-no-underline tw-pointer-events-none button-2"
-                      to="/bookmarksmanager"
-                    >
-                      <span
-                        className="button-2"
-                        title="currently unavailable, please use Add Link."
-                      >
-                        🎺 upload bookmarks
-                      </span>
-                    </Link>
+                    ) !== "1" ? (<span></span>
+                    // <Link
+                    //   id="uploadbookmarksfile"
+                    //   className="tw-no-underline tw-pointer-events-none button-2"
+                    //   to="/bookmarksmanager"
+                    // >
+                    //   <span
+                    //     className="button-2"
+                    //     title="currently unavailable, please use Add Link."
+                    //   >
+                    //     🎺 upload bookmarks
+                    //   </span>
+                    // </Link>
                   ) : (
                     <div></div>
                   )}
