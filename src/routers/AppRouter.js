@@ -107,12 +107,12 @@ console.log("LoginPage details =", JSON.stringify(LoginPage));
           <Route
             exact
             path="/login"
-            render={(routeProps) =>  <div
+            render={(routeProps) =>    <div
       style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: "100vh",
+        position: "fixed",
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
         width: "100%",
       }}
     ><LoginPage {...routeProps} /></div>}
