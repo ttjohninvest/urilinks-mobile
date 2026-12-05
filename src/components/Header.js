@@ -1772,7 +1772,8 @@ console.log(
                   props.auth.uid &&
                   //props.signup.signup === true &&
                   bmok === true &&
-                  !window.location.pathname.startsWith("/chat/") &&
+                  !window.location.pathname.startsWith("/chat/") 
+                  &&
                   new URLSearchParams(window.location.search).get(
                     "hideColumn1",
                   ) !== "1" ? (<span></span>
