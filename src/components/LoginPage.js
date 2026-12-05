@@ -55,7 +55,7 @@ const LoginPage = (props) => {
             }}
           >
             <a
-              href="YOUR_YOUTUBE_VIDEO_URL"
+              href="https://youtu.be/mKnzx7b1gJk"
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -76,7 +76,7 @@ const LoginPage = (props) => {
                 marginBottom: "0",
               }}
             >
-              Watch our one-minute video tutorial.
+              Watch my one-minute video tutorial.
             </p>
           </div>
         </div>
