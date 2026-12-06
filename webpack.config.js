@@ -2,13 +2,12 @@ const fs = require("fs");
 const path = require("path");
 const webpack = require("webpack");
 const dotenv = require("dotenv");
-const TerserPlugin = require("terser-webpack-plugin-legacy");
-const ExtractTextPlugin = require("extract-text-webpack-plugin");
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
-module.exports = (env) => {
+module.exports = (env = {}) => {
   const environment =
-    env === "production" ? "production" :
-    env === "test" ? "test" : "development";
+    env.production ? "production" :
+    env.test ? "test" : "development";
 
   const isProduction = environment === "production";
 
@@ -32,9 +31,9 @@ module.exports = (env) => {
   console.log("DATABASE URL =", variables.FIREBASE_DATABASE_URL);
   console.log("FIREBASE PROJECT =", variables.FIREBASE_PROJECT_ID);
 
-  const CSSExtract = new ExtractTextPlugin("styles.css");
-
   return {
+    mode: isProduction ? "production" : "development",
+
     entry: ["./src/app.js"],
 
     output: {
@@ -52,42 +51,42 @@ module.exports = (env) => {
         },
         {
           test: /\.s?css$/,
-          use: CSSExtract.extract({
-            use: [
-              {
-                loader: "css-loader",
-                options: {
-                  sourceMap: !isProduction
-                }
-              },
-              {
-                loader: "sass-loader",
-                options: {
-                  sourceMap: !isProduction
-                }
+          use: [
+            MiniCssExtractPlugin.loader,
+            {
+              loader: "css-loader",
+              options: {
+                sourceMap: !isProduction
               }
-            ]
-          })
+            },
+            {
+              loader: "sass-loader",
+              options: {
+                sourceMap: !isProduction
+              }
+            }
+          ]
         },
-     
-{
-  test: /\.(png|jpg|ico)$/,
-  exclude: /node_modules/,
-  loader: "file-loader",
-  options: {
-    name: "images/[name].[hash:8].[ext]"
-  }
-}
+        {
+          test: /\.(png|jpg|ico)$/,
+          exclude: /node_modules/,
+          type: "asset/resource",
+          generator: {
+            filename: "images/[name].[hash:8][ext]"
+          }
+        }
       ]
     },
 
-  plugins: [
-  CSSExtract,
+    plugins: [
+      new MiniCssExtractPlugin({
+        filename: "styles.css"
+      }),
 
-  new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/),
-
-  new webpack.NamedModulesPlugin(),
-  new webpack.optimize.ModuleConcatenationPlugin(),
+      new webpack.IgnorePlugin({
+        resourceRegExp: /^\.\/locale$/,
+        contextRegExp: /moment$/
+      }),
 
       new webpack.DefinePlugin({
         "process.env.NODE_ENV":
@@ -113,25 +112,23 @@ module.exports = (env) => {
 
         "process.env.FIREBASE_APP_ID":
           JSON.stringify(variables.FIREBASE_APP_ID)
-      }),
-
-      ...(isProduction
-        ? [
-            new TerserPlugin({
-              parallel: false,
-              sourceMap: false,
-              cache: true
-            })
-          ]
-        : [])
+      })
     ],
+
+    optimization: {
+      minimize: isProduction
+    },
 
     devtool: isProduction ? false : "inline-source-map",
 
     devServer: {
-      contentBase: path.join(__dirname, "public"),
+      static: {
+        directory: path.join(__dirname, "public")
+      },
       historyApiFallback: true,
-      publicPath: "/dist/"
+      devMiddleware: {
+        publicPath: "/dist/"
+      }
     }
   };
 };

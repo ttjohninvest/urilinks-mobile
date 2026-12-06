@@ -1,6 +1,6 @@
 {
   "presets": [
-    ["env", {
+    ["@babel/preset-env", {
       "modules": false,
       "targets": {
         "chrome": "80",
@@ -8,10 +8,6 @@
         "safari": "13"
       }
     }],
-    "react"
-  ],
-  "plugins": [
-    "transform-class-properties",
-    "transform-object-rest-spread"
+    "@babel/preset-react"
   ]
 }

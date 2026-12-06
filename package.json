@@ -5,12 +5,12 @@
   "author": "John",
   "license": "MIT",
   "engines": {
-    "node": "16.20.2"
+    "node": "26.10.0"
   },
   "scripts": {
     "build:dev": "npm run styles:tailwind && webpack --env development",
-    "build:prod": "npm run styles:tailwind && webpack --env production && node minify-production.js",
-    "dev-server": "npm run styles:tailwind && webpack-dev-server",
+    "build:prod": "npm run styles:tailwind && webpack --env production",
+    "dev-server": "npm run styles:tailwind && webpack serve --env development",
     "test": "jest --config=jest.config.json",
     "start": "node server/server.js",
     "heroku-postbuild": "npm run build:prod",
@@ -18,22 +18,13 @@
     "styles:watch": "tailwindcss -c tailwind.config.js -i ./src/styles/tailwind.input.css -o ./src/styles/tailwind.generated.css --watch"
   },
   "dependencies": {
-    "babel-cli": "6.24.1",
-    "babel-core": "6.25.0",
-    "babel-loader": "7.1.1",
-    "babel-plugin-transform-class-properties": "6.24.1",
-    "babel-plugin-transform-object-rest-spread": "6.23.0",
     "babel-polyfill": "6.26.0",
-    "babel-preset-env": "1.5.2",
-    "babel-preset-react": "6.24.1",
     "classnames": "^2.5.1",
-    "css-loader": "0.28.4",
     "date-fns": "^2.16.1",
     "emoji-picker-react": "4.22.2",
     "env-cmd": "10.1.0",
     "express": "4.16.3",
-    "extract-text-webpack-plugin": "3.0.0",
-    "file-loader": "1.1.11",
+    "file-loader": "6.2.0",
     "firebase": "^8.2.2",
     "history": "4.7.2",
     "http-proxy-middleware": "^2.0.11",
@@ -59,27 +50,33 @@
     "redux-mock-store": "1.2.3",
     "redux-thunk": "2.2.0",
     "sass": "1.77.8",
-    "sass-loader": "7.3.1",
-    "style-loader": "0.18.2",
     "url-loader": "4.1.1",
     "uuid": "3.1.0",
-    "validator": "8.0.0",
-    "webpack": "3.1.0"
+    "validator": "8.0.0"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.17",
+    "@babel/preset-env": "^7.29.17",
+    "@babel/preset-react": "^7.29.17",
+    "ajv": "^8.20.0",
+    "babel-loader": "^9.2.1",
     "cheerio": "^1.0.0-rc.12",
     "cross-env": "5.0.5",
+    "css-loader": "^7.1.5",
     "dotenv": "4.0.0",
     "enzyme": "^3.11.0",
     "enzyme-adapter-react-16": "^1.15.8",
     "enzyme-to-json": "^3.6.2",
     "eslint": "^8.57.1",
     "jest": "20.0.4",
+    "mini-css-extract-plugin": "^2.10.2",
     "react-test-renderer": "15.6.1",
+    "sass-loader": "^16.0.8",
     "tailwindcss": "3.4.17",
     "terser": "^5.51.2",
-    "terser-webpack-plugin-legacy": "^1.2.5",
     "typescript": "^7.0.2",
-    "webpack-dev-server": "2.5.1"
+    "webpack": "^5.113.0",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.7"
   }
 }
