@@ -2,7 +2,8 @@ import React, { useState } from "react";
 //import { Navigate } from "react-router-dom";
 
 import { connect } from "react-redux";
-import { withRouter, Navigate } from "react-router-dom";
+//import { withRouter, Navigate } from "react-router-dom";
+import { withRouter, Redirect } from "react-router-dom";
 import { Link } from "react-router-dom";
 import FileUpload from "./FileUpload";
 
@@ -146,7 +147,7 @@ class BookmarksManager extends React.Component {
             </Link>
           </ol>
         ) : (
-          <Navigate to="/fetchbookmarks" />
+          <Redirect to="/fetchbookmarks" />
         )}
       </div>
     );

@@ -2,7 +2,7 @@
 //import database from "../firebase/firebase";
 import { firebase } from "../firebase/firebase";
 
-import { removeAllData } from "./links";
+//import { removeAllData } from "./links";
 
 
 export const getFollowerEmail = (uid,id) => {

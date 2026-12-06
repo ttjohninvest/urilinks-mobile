@@ -53,12 +53,15 @@ module.exports = (env = {}) => {
           test: /\.s?css$/,
           use: [
             MiniCssExtractPlugin.loader,
-            {
-              loader: "css-loader",
-              options: {
-                sourceMap: !isProduction
-              }
-            },
+           {
+  loader: "css-loader",
+  options: {
+    sourceMap: !isProduction,
+    url: {
+      filter: (url) => !url.startsWith("/images/")
+    }
+  }
+},
             {
               loader: "sass-loader",
               options: {
