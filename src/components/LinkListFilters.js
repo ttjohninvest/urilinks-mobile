@@ -3110,7 +3110,7 @@ const source =
   >
     <input
       title="Please type or paste in what you want to find. You may enter it full or partially like this Elep for Elephant and it will find everything that starts with Elep."
-      placeholder="Search for link/s field"
+      placeholder="Search for link/s field"//
       //autoFocus
       id="termid"
       className="searchinput"
