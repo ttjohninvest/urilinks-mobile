@@ -129,6 +129,9 @@ const removeChatNotification = (uid2, dn2, uid1, dn1) => {
     });
 };
 
+if (uniqueChats.length === 0) {
+  return null;
+}
 
   return (
     <div className="tw-relative tw-w-[430px] tw-ml-[1rem]">
