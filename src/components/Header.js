@@ -1696,7 +1696,7 @@ console.log(
                     flexWrap: "wrap",
                   }}
                 >
-                  {/* {
+                  {
                    props.auth.uid &&
                   //props.signup.signup === true &&
                     x !== "readonly" &&
@@ -1715,7 +1715,7 @@ console.log(
                         }
                         uid={props.auth.uid}
                       />
-                    )} */}
+                    )}
                   {console.log("HEADER CHAT ni =", ni)}
                   {console.log("HEADER CHAT signup =", props.signup.signup)}
                   {console.log(
