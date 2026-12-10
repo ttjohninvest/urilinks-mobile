@@ -837,7 +837,7 @@ export const Header = (props) => {
     setLengthOf2(getNewLinksNumber(ra2));
 
     //whichone === 1
-  }, []);
+  }, [props.users, props.following, props.newfollowinglinks]);
 
   useEffect(() => {
    
@@ -1120,7 +1120,6 @@ const handleClick = useCallback(() => {
   //     //alert("Header.js, 2")
   //     props.startLogout();
   //   };
-
   const dlogoutit = async () => {
     console.log("in dlogoutit")
     try {
@@ -1669,6 +1668,33 @@ console.log(
                 </button>
               </div>
 
+              {props.auth.uid &&
+                x !== "readonly" &&
+                ni !== "1" &&
+                ni !== "2" &&
+                !window.location.pathname.startsWith("/chat/") && (
+                  <div
+                    style={{
+                      display: lengthOf2 > 0 ? "flex" : "none",
+                      justifyContent: "center",
+                      marginTop: "8px",
+                    }}
+                  >
+                    <OthersButton
+                      whichone={1}
+                      buttonText={"New links from others are ready"}
+                      lengthOf2={lengthOf2}
+                      resultArray2={resultArray2}
+                      email={
+                        !!firebase.auth().currentUser === true
+                          ? firebase.auth().currentUser.email
+                          : ""
+                      }
+                      uid={props.auth.uid}
+                    />
+                  </div>
+                )}
+
               <div
                 id="uri-mobile-header-menu"
                 className="uri-mobile-menu"
@@ -1696,26 +1722,6 @@ console.log(
                     flexWrap: "wrap",
                   }}
                 >
-                  {
-                   props.auth.uid &&
-                  //props.signup.signup === true &&
-                    x !== "readonly" &&
-                    ni !== "1" &&
-                    ni !== "2" &&
-                    !window.location.pathname.startsWith("/chat/") && (
-                      <OthersButton
-                        whichone={1}
-                        buttonText={"New links from others are ready"}
-                        lengthOf2={lengthOf2}
-                        resultArray2={resultArray2}
-                        email={
-                          !!firebase.auth().currentUser === true
-                            ? firebase.auth().currentUser.email
-                            : ""
-                        }
-                        uid={props.auth.uid}
-                      />
-                    )}
                   {console.log("HEADER CHAT ni =", ni)}
                   {console.log("HEADER CHAT signup =", props.signup.signup)}
                   {console.log(
