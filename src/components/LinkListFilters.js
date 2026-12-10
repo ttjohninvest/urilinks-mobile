@@ -99,6 +99,11 @@ import FollowingOnlineToasts from "./FollowingOnlineToasts";
 // } from "../actions/links";
 
 function ExpandableArray(props) {
+
+    const fromNewLinks =
+  new URLSearchParams(window.location.search)
+    .get("newlinks") === "yes";
+
   const mobileColumnsRef = useRef(null);
   const mobileMiddleRef = useRef(null);
 
@@ -125,7 +130,11 @@ function ExpandableArray(props) {
   const [searchTerm, setSearchTerm] = useState("");
   //const [sortBy, setSortBy] = useState("description");
   // const [sortBy, setSortBy] = useState("alllinks");
-  const [sortBy, setSortBy] = useState("description");
+  //const [sortBy, setSortBy] = useState("description");
+    const [sortBy, setSortBy] = useState(
+  fromNewLinks ? "date" : "description"
+);
+
   const [isForm2Open, setIsForm2Open] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [ready, setReady] = useState(false)
@@ -171,10 +180,17 @@ useEffect(() => {
   const [idexists, setIdexists] = useState(0);
   const [url2, setUrl2] = useState("");
   const [videoId, setVideoId] = useState("");
-  const [dosearch, setDosearch] = useState(0);
+  //const [dosearch, setDosearch] = useState(0);
+     const [dosearch, setDosearch] = useState(
+  fromNewLinks ? 1 : 0
+);
   const [searchText, setSearchText] = useState("");
   //const [mode, setMode] = useState("description");
-  const [mode, setMode] = useState("alllinks");
+  //const [mode, setMode] = useState("alllinks");
+    const [mode, setMode] = useState(
+  fromNewLinks ? "date" : "alllinks"
+);
+
   const [uniqueData, setUniqueData] = useState([]);
   const [uniqueData3, setUniqueData3] = useState([]);
   const [lengthOf, setLengthOf] = useState(0);
