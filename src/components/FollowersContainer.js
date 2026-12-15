@@ -1,3 +1,4 @@
+import { displayedName, currentProfileName } from "../features/submittedName/nameUtils";
 import React, {
   useEffect,
   useMemo,
@@ -53,7 +54,7 @@ const FollowersContainer = (props) => {
         .ref("users")
         .orderByChild("gud/gud/displayname");
 
-      if (lastDisplayNameRef.current === null) {
+      if (lastUidRef.current === null) {
         query = query.limitToFirst(
           PAGE_SIZE + 1
         );
@@ -64,7 +65,7 @@ const FollowersContainer = (props) => {
             lastUidRef.current
           )
           .limitToFirst(
-            PAGE_SIZE + 1
+            PAGE_SIZE + 2
           );
       }
 
@@ -154,7 +155,7 @@ const FollowersContainer = (props) => {
 
 
           const displayName =
-            gud.displayname || "";
+            displayedName(gud);
 
 
           const photoUrl =
@@ -215,15 +216,9 @@ const FollowersContainer = (props) => {
           lastRecord.userData || {};
 
 
-        const lastGud =
-          lastUserData.gud &&
-          lastUserData.gud.gud
-            ? lastUserData.gud.gud
-            : lastUserData.gud || {};
-
-
         lastDisplayNameRef.current =
-          lastGud.displayname || "";
+          lastUserData.gud && lastUserData.gud.gud && lastUserData.gud.gud.displayname !== undefined
+          ? lastUserData.gud.gud.displayname : null;
 
 
         lastUidRef.current =
@@ -477,9 +472,7 @@ const FollowersContainer = (props) => {
                     //     : "name"
                     // ) +
                     // ";" +
-                     (currentUser && currentUser.email
-                      ? currentUser.email.split("@")[0]
-                      : "ttjohninvest4") +
+                     currentProfileName(props.gud, currentUser) +
                         ";" +
                     item.displayName +
                     ";" +
@@ -619,6 +612,7 @@ const FollowersContainer = (props) => {
 
 const mapStateToProps = (state) => ({
   auth: state.auth,
+  gud: state.gud,
 });
 
 

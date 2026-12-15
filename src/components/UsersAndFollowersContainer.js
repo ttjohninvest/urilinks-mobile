@@ -1,3 +1,4 @@
+import { displayedName, currentProfileName } from "../features/submittedName/nameUtils";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import OnlineStatus2 from "./OnlineStatus2";
 import { connect } from "react-redux";
@@ -60,24 +61,6 @@ const UsersAndFollowersContainer = (props) => {
 
   // previousValues.current = currentValues;
 
-  const getUserDisplayName = (userData) => {
-    const gud = userData.gud || {};
-
-    let name =
-      gud.displayname ||
-      gud.displayName ||
-      userData.displayname ||
-      userData.displayName ||
-      "";
-
-    // Handle a value such as:
-    // displayname: { displayname: "John" }
-    if (typeof name === "object" && name !== null) {
-      name = name.displayname || name.displayName || "";
-    }
-
-    return name;
-  };
 
   useEffect(() => {
     const unsubscribe = firebase.auth().onAuthStateChanged((user) => {
@@ -130,12 +113,12 @@ const loadUsers = async () => {
       .ref("users")
       .orderByChild("gud/gud/displayname");
 
-    if (lastDisplayNameRef.current === null) {
+    if (lastUidRef.current === null) {
       query = query.limitToFirst(PAGE_SIZE + 1);
     } else {
       query = query
         .startAt(lastDisplayNameRef.current, lastUidRef.current)
-        .limitToFirst(PAGE_SIZE + 1);
+        .limitToFirst(PAGE_SIZE + 2);
     }
 
     const snapshot = await query.once("value");
@@ -186,7 +169,7 @@ const loadUsers = async () => {
 
       const isFollowing = followingUidSet.has(uid);
 
-      const displayName = gud.displayname || "";
+      const displayName = displayedName(gud);
 
       const photoUrl =
         gud.photourl || "/default-profile.png";
@@ -232,33 +215,21 @@ const loadUsers = async () => {
 
       const lastUserData = lastRecord.userData || {};
 
-      const lastGud =
-        lastUserData.gud && lastUserData.gud.gud
-          ? lastUserData.gud.gud
-          : lastUserData.gud || {};
-
       lastDisplayNameRef.current =
-        lastGud.displayname || "";
+        lastUserData.gud && lastUserData.gud.gud && lastUserData.gud.gud.displayname !== undefined
+          ? lastUserData.gud.gud.displayname : null;
 
       lastUidRef.current = lastRecord.uid;
     }
- // Remove duplicate Firebase UIDs and usernames.
+ // Remove duplicate Firebase UIDs.
     setUsers((previousUsers) => {
       const existingUids = new Set();
-      const existingUsernames = new Set();
 
       const uniqueUsers = [
         ...previousUsers,
         ...pageUsers,
       ].filter((user) => {
         const uid = user.gud.uid;
-
-        const email = (user.email || "")
-          .trim()
-          .toLowerCase();
-
-        // Username is the part before @.
-        const username = email.split("@")[0];
 
         // Check for duplicate Firebase UID.
         if (existingUids.has(uid)) {
@@ -270,28 +241,7 @@ const loadUsers = async () => {
           return false;
         }
 
-        // Check for duplicate username.
-        // Do not compare empty usernames.
-        if (
-          username !== "" &&
-          existingUsernames.has(username)
-        ) {
-          console.log(
-            "DUPLICATE USERNAME REMOVED =",
-            username,
-            "UID =",
-            uid
-          );
-
-          return false;
-        }
-
-        // Remember accepted UID and username.
         existingUids.add(uid);
-
-        if (username !== "") {
-          existingUsernames.add(username);
-        }
 
         return true;
       });
@@ -428,14 +378,7 @@ const loadUsers = async () => {
   const testUsers = []; // Testing disabled.
 
 
-  const validUsers = users.filter((user) => {
-    return (
-      user &&
-      user.gud &&
-      typeof user.gud.displayname === "string" &&
-      user.gud.displayname.trim() !== ""
-    );
-  });
+  const validUsers = users.filter((user) => user && user.gud && user.gud.uid);
 
   return (
     <div>
@@ -481,12 +424,9 @@ const loadUsers = async () => {
                     //   ? props.theuser.displayName
                     //   : "name") +
                     // ";" +
-                    (currentUser && currentUser.email
-                      ? currentUser.email.split("@")[0]
-                      : "ttjohninvest4") +
+                    currentProfileName(props.gud, currentUser) +
                     ";" +
-                    //item.displayName +
-                    item.email.split("@")[0] +
+                    item.displayName +
                     ";" +
                     item.photoUrl +
                     ";" +
@@ -525,8 +465,7 @@ const loadUsers = async () => {
                     className="tw-ml-[1rem] ip flexrowtt0-"
                     title="Open his or her page and see links or request chat with the person that is following me."
                   >
-                    {/* {item.displayName} */}
-                    {item.email.split("@")[0]}
+                    {item.displayName}
 
                     {item.isFollower && (
                       <span>
@@ -581,6 +520,7 @@ const loadUsers = async () => {
 
 const mapStateToProps = (state) => ({
   auth: state.auth,
+  gud: state.gud,
 });
 
 export default withRouter(

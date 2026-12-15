@@ -1,3 +1,4 @@
+import { displayedName, currentProfileName } from "../features/submittedName/nameUtils";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import OnlineStatus2 from "./OnlineStatus2";
@@ -54,12 +55,12 @@ const FollowingContainer = (props) => {
         .ref("users")
         .orderByChild("gud/gud/displayname");
 
-      if (lastDisplayNameRef.current === null) {
+      if (lastUidRef.current === null) {
         query = query.limitToFirst(PAGE_SIZE + 1);
       } else {
         query = query
           .startAt(lastDisplayNameRef.current, lastUidRef.current)
-          .limitToFirst(PAGE_SIZE + 1);
+          .limitToFirst(PAGE_SIZE + 2);
       }
 
       const snapshot = await query.once("value");
@@ -126,7 +127,7 @@ const FollowingContainer = (props) => {
             ? userData.gud.gud
             : userData.gud || {};
 
-        const displayName = gud.displayname || "";
+        const displayName = displayedName(gud);
 
         const photoUrl = gud.photourl || "/default-profile.png";
 
@@ -158,12 +159,8 @@ const FollowingContainer = (props) => {
 
         const lastUserData = lastRecord.userData || {};
 
-        const lastGud =
-          lastUserData.gud && lastUserData.gud.gud
-            ? lastUserData.gud.gud
-            : lastUserData.gud || {};
-
-        lastDisplayNameRef.current = lastGud.displayname || "";
+        lastDisplayNameRef.current = lastUserData.gud && lastUserData.gud.gud && lastUserData.gud.gud.displayname !== undefined
+          ? lastUserData.gud.gud.displayname : null;
 
         lastUidRef.current = lastRecord.uid;
       }
@@ -301,9 +298,7 @@ const FollowingContainer = (props) => {
                     //     : "name"
                     // ) +
                     // ";" +
-                    (currentUser && currentUser.email
-                      ? currentUser.email.split("@")[0]
-                      : "ttjohninvest4") +
+                    currentProfileName(props.gud, currentUser) +
                     ";" +
                     item.displayName +
                     ";" +
@@ -399,6 +394,7 @@ const FollowingContainer = (props) => {
 
 const mapStateToProps = (state) => ({
   auth: state.auth,
+  gud: state.gud,
 });
 
 export default withRouter(

@@ -2342,9 +2342,9 @@ const source =
       "&id=" +
       id +
       "&dn2=" +
-      dn2 +
+      encodeURIComponent(dn2) +
       "&dn=" +
-      dn +
+      encodeURIComponent(dn) +
       "&purl=" +
       purl +
       "&z10=" +
@@ -2392,9 +2392,9 @@ const source =
         "&id=" +
         id +
         "&dn2=" +
-        dn2 +
+        encodeURIComponent(dn2) +
         "&dn=" +
-        dn +
+        encodeURIComponent(dn) +
         "&purl=" +
         purl +
         "&z10=" +
@@ -2522,9 +2522,9 @@ const source =
       "&id=" +
       id +
       "&dn2=" +
-      dn2 +
+      encodeURIComponent(dn2) +
       "&dn=" +
-      dn +
+      encodeURIComponent(dn) +
       "&purl=" +
       purl +
       "&z10=" +
@@ -2593,9 +2593,9 @@ const source =
         "&id=" +
         id +
         "&dn2=" +
-        dn2 +
+        encodeURIComponent(dn2) +
         "&dn=" +
-        dn +
+        encodeURIComponent(dn) +
         "&purl=" +
         purl +
         "&z10=" +

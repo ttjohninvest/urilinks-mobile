@@ -165,71 +165,34 @@ export const addGoogleUserData = (gud) => ({
 
 //this one writes only to users/uid
 //export const startAddGoogleUserDataOnly = (gud = {}) => {
-  export const startAddGoogleUserData = (gud = {}) => {
-  const gud2 = {
-    ...gud,
-    gud: gud.gud ? { ...gud.gud } : {}
-  };
-
-  console.log(
-    "startAddGoogleUserDataOnly, gud2=" +
-    JSON.stringify(gud2)
-  );
-
+export const startAddGoogleUserData = (gud = {}) => {
   return async (dispatch, getState) => {
-    // const uid = getState().auth.uid;
+    const authUser = firebase.auth().currentUser;
+    const uid = authUser && authUser.uid;
+    if (!uid) return null;
 
-    // if (!uid) {
-    //   throw new Error("UID is missing");
-    // }
-
-    const state = getState();
-const reduxUid = state.auth && state.auth.uid;
-
-const authUser = firebase.auth().currentUser;
-
-const uid = reduxUid || (authUser && authUser.uid);
-
-if (!uid) {
-  console.log("Google user data skipped: UID is missing");
-  return null;
-}
+    const incoming = gud.gud || {};
+    const metadata = { uid: uid };
+    ["email", "photourl"].forEach((key) => {
+      if (incoming[key] !== undefined) metadata[key] = incoming[key];
+    });
 
     try {
-      const gudRef = database.ref(`users/${uid}/gud/gud`);
-
-      const snapshot = await gudRef.once("value");
-
-      if (snapshot.val() !== null) {
-        if (snapshot.val().theatname === gud2.gud.theatname) {
-          gud2.gud.theatname =
-            gud2.gud.theatname + v4();
-        }
+      const profileRef = database.ref(`users/${uid}/gud/gud`);
+      await profileRef.update(metadata);
+      const snapshot = await database.ref(`users/${uid}/gud`).once("value");
+      const saved = snapshot.val() || { gud: metadata };
+      // The reducer handles SET_GOOGLEUSERDATA; refresh the saved submitted name.
+      if (firebase.auth().currentUser && firebase.auth().currentUser.uid === uid) {
+        dispatch(setGoogleUserData(saved));
       }
-
-      // Write only to users/{uid}/gud.
-      await database
-        .ref(`users/${uid}/gud`)
-        .update(gud2);
-
-      console.log(
-        "Google user data saved to users/" + uid
-      );
-
-      dispatch(addGoogleUserData({ ...gud2 }));
-
-      return gud2;
-
+      return saved;
     } catch (error) {
-      console.log(
-        "startAddGoogleUserDataOnly ERROR =",
-        error
-      );
+      console.log("Google user data update failed:", error);
       throw error;
     }
   };
 };
-
 
 
 export const removeGoogleUserData = () => ({

@@ -1,3 +1,4 @@
+import { displayedName, currentProfileName } from "../features/submittedName/nameUtils";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import OnlineStatus2 from "./OnlineStatus2";
@@ -154,12 +155,12 @@ const loadUsers = async () => {
       .ref("users")
       .orderByChild("gud/gud/displayname");
 
-    if (lastDisplayNameRef.current === null) {
+    if (lastUidRef.current === null) {
       query = query.limitToFirst(PAGE_SIZE + 1);
     } else {
       query = query
         .startAt(lastDisplayNameRef.current, lastUidRef.current)
-        .limitToFirst(PAGE_SIZE + 1);
+        .limitToFirst(PAGE_SIZE + 2);
     }
 
     const snapshot = await query.once("value");
@@ -214,7 +215,7 @@ const loadUsers = async () => {
 
       const isFollowing = followingUidSet.has(uid);
 
-      const displayName = gud.displayname || "";
+      const displayName = displayedName(gud);
 
       const photoUrl =
         gud.photourl || "/default-profile.png";
@@ -246,13 +247,9 @@ const loadUsers = async () => {
 
       const lastUserData = lastRecord.userData || {};
 
-      const lastGud =
-        lastUserData.gud && lastUserData.gud.gud
-          ? lastUserData.gud.gud
-          : lastUserData.gud || {};
-
       lastDisplayNameRef.current =
-        lastGud.displayname || "";
+        lastUserData.gud && lastUserData.gud.gud && lastUserData.gud.gud.displayname !== undefined
+          ? lastUserData.gud.gud.displayname : null;
 
       lastUidRef.current = lastRecord.uid;
     }
@@ -280,22 +277,14 @@ const loadUsers = async () => {
         return previousUsers;
       }
 
-      // Track Firebase UIDs and usernames.
+      // Track Firebase UIDs.
       const existingUids = new Set();
-      const existingUsernames = new Set();
 
       const newUsers = [
         ...previousUsers,
         ...pageUsers,
       ].filter((user) => {
         const uid = user.gud.uid;
-
-        const email = (user.email || "")
-          .trim()
-          .toLowerCase();
-
-        // Username is everything before @.
-        const username = email.split("@")[0];
 
         // Check duplicate Firebase UID.
         if (existingUids.has(uid)) {
@@ -307,28 +296,7 @@ const loadUsers = async () => {
           return false;
         }
 
-        // Check duplicate username.
-        // Empty usernames are not compared.
-        if (
-          username !== "" &&
-          existingUsernames.has(username)
-        ) {
-          console.log(
-            "DUPLICATE USERNAME REMOVED =",
-            username,
-            "UID =",
-            uid
-          );
-
-          return false;
-        }
-
-        // Remember accepted UID and username.
         existingUids.add(uid);
-
-        if (username !== "") {
-          existingUsernames.add(username);
-        }
 
         return true;
       });
@@ -428,14 +396,7 @@ const loadUsers = async () => {
   console.log("<UsersAndFollowingContainer is about to render");
   console.log("COLUMN 1 users=", JSON.stringify(users));
   console.log("COLUMN 1 following=", JSON.stringify(props.following));
-  const validUsers = users.filter((user) => {
-    return (
-      user &&
-      user.gud &&
-      typeof user.gud.displayname === "string" &&
-      user.gud.displayname.trim() !== ""
-    );
-  });
+  const validUsers = users.filter((user) => user && user.gud && user.gud.uid);
 
   return (
     <div>
@@ -469,12 +430,9 @@ const loadUsers = async () => {
                     // (props.theuser
                     //   ? props.theuser.displayName
                     //   : "name") +
-                    (currentUser && currentUser.email
-                      ? currentUser.email.split("@")[0]
-                      : "ttjohninvest4") +
+                    currentProfileName(props.gud, currentUser) +
                     ";" +
-                    //item.displayName +
-                    item.email.split("@")[0] +
+                    item.displayName +
                     ";" +
                     item.photoUrl +
                     ";" +
@@ -510,8 +468,7 @@ const loadUsers = async () => {
                     className="tw-ml-[1rem] ip- flexrowtt0-"
                     title="Open his or her page and see links or request chat with the person that I am following."
                   >
-                    {/* {item.displayName} */}
-                    {item.email.split("@")[0]}
+                    {item.displayName}
 
                     {item.isFollowing && (
                       <span>
@@ -564,6 +521,7 @@ const loadUsers = async () => {
 
 const mapStateToProps = (state) => ({
   auth: state.auth,
+  gud: state.gud,
 });
 
 export default withRouter(
