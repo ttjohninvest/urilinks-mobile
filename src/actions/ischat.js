@@ -661,36 +661,6 @@ const isInOkArray = (uid) => {
   return val;
 };
 
-const getChatUsers = (data) => {
-  //const data = JSON.parse(jsonString);
-  const result = [];
-
-  // Handle an empty Firebase database.
-  if (data === null || data === undefined) {
-    console.log("getChatUsers: No chat messages found");
-    return result;
-  }
-
-  Object.values(data).forEach(level1 => {
-    Object.values(level1).forEach(level2 => {
-      Object.values(level2).forEach(level3 => {
-        Object.values(level3).forEach(messages => {
-          Object.values(messages).forEach(message => {
-            result.push({
-              uid2: message.uid2,
-              dn2: message.displayName2,
-              uid1: message.uid1,
-              dn: message.displayName1
-            });
-          });
-        });
-      });
-    });
-  });
-
-  return result;
-};
-
 //D9.../XL...
 //this one has XL... as the key
 let chatListenerRef = null;
@@ -706,11 +676,13 @@ export const startSetChat = (uid) => {
       chatListenerRef.off("value", chatListenerCallback);
     }
 
-    const chatRef = database.ref("chat/messages");
+    dispatch(setIsChat([]));
+    if (!uid) return Promise.resolve();
+    const chatRef = database.ref(`chat/inbox/${uid}`);
 
     const callback = (snapshot) => {
   const data = snapshot.val();
-  const ischat = getChatUsers(data);
+  const ischat = Object.values(data || {}).filter(item => item && item.uid1 === uid);
 
   console.log("CHAT SNAPSHOT EXISTS =", snapshot.exists());
   console.log("CHAT PARSED COUNT =", ischat.length);

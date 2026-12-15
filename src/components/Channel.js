@@ -1,8 +1,8 @@
+import { chatKey, chatIndexUpdates, chatDisplayName, useChatSubmittedName } from "../firebase/chatStorage";
 import React, { useEffect, useState, useRef } from "react";
 //import PropTypes from 'prop-types';
 //import firebase from 'firebase/app';
 //import 'firebase/database'; // Import the Realtime Database SDK
-//import firebase from "firebase";
 import { firebase } from "../firebase/firebase";
 import database from "./../firebase/firebase";
 import { useRtdbQuery } from "./../chat/hooks"; // Replaced Firestore hook with RTDB hook
@@ -21,12 +21,16 @@ console.log("CHANNEL RENDER COUNT =", channelRenderCount);
   const [profilePhotoURL, setProfilePhotoURL] = useState(null);
   const [deletedNotice, setDeletedNotice] = useState("");
   // console.log("Channel, user="+JSON.stringify(user))
-  //const theurl=`chat/messages/${props.id2}/${props.name2 == null ? "" : props.name2}/${props.id}/${props.name1 == null ? "" : props.name1}/3`
+  //const theurl=`chat/messages/${props.id2}/${submittedName2}/${props.id}/${submittedName1}/3`
 
   //const params = new URLSearchParams(window.location.search);
   const chatsetting = props.chatsetting; //params.get("chatsetting");
 
-  const theurl = `chat/messages/${props.id2}/${props.name2 == null ? "" : props.name2}/${props.id}/${props.name1 == null ? "" : props.name1}`;
+  const name2 = "uid";
+  const name1 = "uid";
+  const submittedName2 = useChatSubmittedName(props.id2);
+  const submittedName1 = useChatSubmittedName(props.id);
+  const theurl = `chat/messages/${chatKey(props.id2, props.id)}`;
 
   console.log("Channel, theurl=" + theurl);
   //const messagesRef= database.ref(`chat/messages/${props.id2}/${props.id}`)
@@ -142,12 +146,10 @@ useEffect(() => {
   let stoppedName = "";
 
   const unsubscribe = firebase.auth().onAuthStateChanged((user) => {
-    if (!user) return;
+    if (!user || (user.uid !== props.id2 && user.uid !== props.id)) return;
 
     stoppedUserId = user.uid || "";
-    stoppedName = typeof user.email === "string" && user.email
-      ? user.email.split("@")[0]
-      : "User";
+    stoppedName = user.uid === props.id2 ? submittedName2 : submittedName1;
   });
 
   const handleBeforeUnload = () => {
@@ -173,7 +175,7 @@ useEffect(() => {
     window.removeEventListener("beforeunload", handleBeforeUnload);
     unsubscribe();
   };
-}, [theurl]);
+}, [theurl, props.id2, props.id, submittedName2, submittedName1]);
 
 
   
@@ -186,7 +188,7 @@ useEffect(() => {
     let effectActive = true;
 
     const deletionRef = database.ref(
-      `chat/deleted/${props.id2}/${props.name2 == null ? "" : props.name2}/${props.id}/${props.name1 == null ? "" : props.name1}`,
+      `chat/deleted/${chatKey(props.id2, props.id)}`,
     );
 
     const registerDisconnect = () => {
@@ -200,11 +202,9 @@ useEffect(() => {
         return;
       }
 
-      if (!currentUser.uid) return;
+      if (currentUser.uid !== props.id2 && currentUser.uid !== props.id) return;
 
-      const stoppedName = typeof currentUser.email === "string" && currentUser.email
-        ? currentUser.email.split("@")[0]
-        : "User";
+      const stoppedName = currentUser.uid === props.id2 ? submittedName2 : submittedName1;
 
       disconnectRef = database.ref(theurl).push();
       const registeredRef = disconnectRef;
@@ -281,7 +281,7 @@ useEffect(() => {
 
       unsubscribe();
     };
-  }, [theurl, props.id2, props.name2, props.id, props.name1]);  useEffect(() => {
+  }, [theurl, props.id2, props.id, submittedName2, submittedName1]);  useEffect(() => {
     const authUser = firebase.auth().currentUser;
     console.log(
       "firebase.auth().currentUser.photoURL=" +
@@ -371,22 +371,31 @@ useEffect(() => {
         createdAt: firebase.database.ServerValue.TIMESTAMP,
         uid2: props.id2,
         //displayName2: firebase.auth().currentUser.displayName, //props.name2,
-        displayName2: props.name2,
+        displayName2: chatDisplayName(submittedName2),
         uid1: props.id,
-        displayName1: props.name1,
+        displayName1: chatDisplayName(submittedName1),
         photoURL: photourl, //,
         //t:t
       };
 
       console.log("structure=" + JSON.stringify(structure));
 
-      messagesRef
-        .push(structure)
-        .catch((error) => {
-          console.log("Unable to send chat message:", error);
-        });
-
-      setNewMessage("");
+      const authUser = firebase.auth().currentUser;
+      if (!authUser || (authUser.uid !== props.id2 && authUser.uid !== props.id)) return;
+      const messageKey = messagesRef.push().key;
+      const index = {
+        uid2: props.id2, uid1: props.id,
+        dn2: chatDisplayName(submittedName2), dn: chatDisplayName(submittedName1)
+      };
+      database.ref().update({
+        [theurl + "/" + messageKey]: structure,
+        ...chatIndexUpdates(props.id2, props.id, index)
+      }).then(() => {
+        setNewMessage((current) => current.trim() === trimmedMessage ? "" : current);
+      }).catch((error) => {
+        console.log("Unable to send chat message:", error);
+        alert("The chat message was not sent. Please try again.");
+      });
       // Scroll down to the bottom of the list
       if (bottomListRef.current && typeof bottomListRef.current.scrollIntoView === "function") {
         bottomListRef.current.scrollIntoView({ behavior: "smooth" });
@@ -394,8 +403,8 @@ useEffect(() => {
     }
   };
   //alert("chatsetting="+chatsetting)
-  //const welcomemessage2 = `${t.titlepart1} ${props.name2 == null ? "" : props.name2} ${t.titlepart2} ${props.name1 == null ? "" : props.name1} ${t.titlepart3} ${props.name1 == null ? "" : props.name1} ${t.titlepart4}`;
-  //const welcomemessage1 = `${t.titlepart1} ${props.name1 == null ? "" : props.name1} ${t.titlepart2} ${props.name2 == null ? "" : props.name2} ${t.titlepart3} ${props.name2 == null ? "" : props.name2} ${t.titlepart4}`;
+  //const welcomemessage2 = `${t.titlepart1} ${submittedName2} ${t.titlepart2} ${submittedName1} ${t.titlepart3} ${submittedName1} ${t.titlepart4}`;
+  //const welcomemessage1 = `${t.titlepart1} ${submittedName1} ${t.titlepart2} ${submittedName2} ${t.titlepart3} ${submittedName2} ${t.titlepart4}`;
 
   return (
     <div className="flex flex-col h-full">
@@ -431,11 +440,11 @@ useEffect(() => {
                 <p className="mb-1 tw-ml-[1rem]">
                   <span>
                     {t.titlepart1}{" "}
-                    <span style={{ color: "green" }}>{props.name1 == null ? "" : props.name1}</span>{" "}
+                    <span style={{ color: "green" }}>{submittedName1}</span>{" "}
                     {t.titlepart2}{" "}
-                    <span style={{ color: "green" }}>{props.name2 == null ? "" : props.name2}</span>{" "}
+                    <span style={{ color: "green" }}>{submittedName2}</span>{" "}
                     {t.titlepart3}{" "}
-                    <span style={{ color: "green" }}>{props.name2 == null ? "" : props.name2}</span>{" "}
+                    <span style={{ color: "green" }}>{submittedName2}</span>{" "}
                     {t.titlepart4}
                   </span>
                 </p>
@@ -443,11 +452,11 @@ useEffect(() => {
                 <p className="mb-1 tw-ml-[1rem]">
                   <span>
                     {t.titlepart1}{" "}
-                    <span style={{ color: "green" }}>{props.name2 == null ? "" : props.name2}</span>{" "}
+                    <span style={{ color: "green" }}>{submittedName2}</span>{" "}
                     {t.titlepart2}{" "}
-                    <span style={{ color: "green" }}>{props.name1 == null ? "" : props.name1} </span>
+                    <span style={{ color: "green" }}>{submittedName1} </span>
                     {t.titlepart3}{" "}
-                    <span style={{ color: "green" }}>{props.name1 == null ? "" : props.name1} </span>
+                    <span style={{ color: "green" }}>{submittedName1} </span>
                     {t.titlepart4}
                   </span>
                 </p>

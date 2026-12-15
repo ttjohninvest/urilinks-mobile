@@ -1,3 +1,4 @@
+import { chatKey, chatIndexUpdates, chatDisplayName, chatUrl, useChatSubmittedName } from "../firebase/chatStorage";
 import React, { useState,useEffect } from 'react';
 import { connect } from "react-redux";
 import { startAddFollower } from "../actions/following";
@@ -20,8 +21,10 @@ const ChatButton = (props) => {
     const params = new URLSearchParams(window.location.search);
     const id2 = props.id2 //params.get("id2");
     const id = props.id //params.get("id");
-    const name2 = props.name2
-    const name1 = props.name1
+    const name2 = "uid";
+    const name1 = "uid";
+    const submittedName2 = useChatSubmittedName(id2);
+    const submittedName1 = useChatSubmittedName(id);
   
     //  console.log("ChatButton, id2="+id2)
     //  console.log("ChatButton, id="+id)
@@ -45,7 +48,7 @@ useEffect(() => {
   return () => unsubscribe();
 }, []);
 
-const canStartChat = !!loggedInUid && loggedInUid === props.id2;
+const canStartChat = !!loggedInUid && loggedInUid === id2 && !!id && id !== id2 && props.demonstration !== "yes";
 
 
     const isMobile = () => {
@@ -65,17 +68,14 @@ const canStartChat = !!loggedInUid && loggedInUid === props.id2;
 //}, []);
 
 useEffect(() => {
-checkForChatMessages()
-  .then((hasMessages) => {
-    if (hasMessages) {
-      console.log("There are chat messages");
-      setShowDeleteChatButton(true)
-    } else {
-      console.log("There are no chat messages");
-      setShowDeleteChatButton(false)
-    }
+  let active = true;
+  setShowDeleteChatButton(false);
+  if (!canStartChat) return undefined;
+  checkForChatMessages().then((hasMessages) => {
+    if (active) setShowDeleteChatButton(hasMessages);
   });
-}, []);
+  return () => { active = false; };
+}, [canStartChat, id2, id]);
 
 // const openNewTabWithCustomTitleType = (url, type, customTitle) => {
 //   const newWindow = window.open(url, type);
@@ -109,7 +109,7 @@ const openNewTabWithCustomTitleType = (url, type, customTitle) => {
 
 const checkForChatMessages = () => {
   return firebase.database()
-    .ref(`chat/messages/${id2}/${name2}/${id}/${name1}`)
+    .ref(`chat/messages/${chatKey(id2, id)}`)
     .once("value")
     .then((snapshot) => {
       if (snapshot.exists()) {
@@ -165,6 +165,7 @@ const checkForChatMessages = () => {
 
 
 const handleChatDelete = () => {
+  if (!canStartChat) return;
   console.log("handleChatDelete(), id2=" + id2);
   console.log("handleChatDelete(), name2=" + name2);
   console.log("handleChatDelete(), id=" + id);
@@ -172,7 +173,7 @@ const handleChatDelete = () => {
 
   try {
     const confirmation = window.prompt(
-      "To delete this chat with " + name2 + ", type exactly: delete chat"
+      "To delete this chat with " + submittedName1 + ", type exactly: delete chat"
     );
 
     if (confirmation !== "delete chat") {
@@ -180,9 +181,9 @@ const handleChatDelete = () => {
       return;
     }
 
-    const chatPath = `${id2}/${name2}/${id}/${name1}`;
+    const chatPath = chatKey(id2, id);
 
-    const updates = {};
+    const updates = chatIndexUpdates(id2, id, null);
 
     // Delete chat messages.
     updates[`chat/messages/${chatPath}`] = null;
@@ -194,12 +195,12 @@ const handleChatDelete = () => {
 
     firebase.database().ref().update(updates)
       .then(() => {
-        alert("The chat with " + name2 + " is removed.");
+        alert("The chat with " + submittedName1 + " is removed.");
         console.log("Chat messages and deletion notice removed");
         window.location.reload();
       })
       .catch((error) => {
-        alert("The chat with " + name2 + " was not removed.");
+        alert("The chat with " + submittedName1 + " was not removed.");
         console.log("Error removing chat:", error);
       });
 
@@ -220,7 +221,7 @@ const handleChatDelete = () => {
 
 
       openNewTabWithCustomTitleType(
-  `/chat/${id2}/${name2}/${id}/${name1}/?ni=3&chatsetting=2&signup=signup`,
+  chatUrl(id2, id, submittedName2, submittedName1, 2),
   "_blank",
   "urilinks-chat"
 );
@@ -238,16 +239,16 @@ const handleChatDelete = () => {
     onClick={handleChat}
     disabled={!canStartChat}
     >
-    Start Chat with {name1}
+    Start Chat with {submittedName1}
     </button>
     {showDeleteChatButton && 
      <button 
     className={`ib margin-top-1 pointereventsnone- button-2b padding-top-and-bottom ${isMobile() === false ? "" : "width295 margin-top-1"}`}
-    title={`Delete Chat with ${name1}`}
+    title={`Delete Chat with ${submittedName1}`}
     onClick={()=>handleChatDelete()}
     disabled={!canStartChat || !showDeleteChatButton}
     >
-    Delete Chat with {name1}
+    Delete Chat with {submittedName1}
     </button>
 }
     </div>

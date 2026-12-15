@@ -1,12 +1,14 @@
 export const UNSUBMITTED_NAME = "Name not submitted";
 
-export function displayedName(profile) {
-  const name = profile && profile.submittedName;
-  if (typeof name !== "string") return UNSUBMITTED_NAME;
-  const trimmed = name.trim();
+export function normalizeSubmittedName(value) {
+  if (typeof value !== "string") return "";
+  const trimmed = value.trim();
   return trimmed && trimmed.length <= 80 && !/[;\x00-\x1f\x7f]/.test(trimmed)
-    ? trimmed
-    : UNSUBMITTED_NAME;
+    ? trimmed : "";
+}
+
+export function displayedName(profile) {
+  return normalizeSubmittedName(profile && profile.submittedName) || UNSUBMITTED_NAME;
 }
 
 export function currentProfileName(gud, currentUser) {

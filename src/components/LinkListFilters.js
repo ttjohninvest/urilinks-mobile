@@ -262,6 +262,7 @@ useEffect(() => {
   const signup = params.get("signup");
   const rt = params.get("x");
   const readonly = rt === "readonly" ? true : false;
+  const chatAuthUser = firebase.auth().currentUser;
   const id2 = params.get("id2");
   const id = params.get("id");
   const demonstration = params.get("demonstration");
@@ -3104,6 +3105,20 @@ const source =
                   )}
                 </div>
               
+
+              {readonly && chatAuthUser && id &&
+                chatAuthUser.uid === id2 && id !== id2 && demonstration !== "yes" &&
+                (isFollowing.trim() === "is following" || isFollower.trim() === "is follower") && (
+                <div style={{ marginBottom: "1rem" }}>
+                  <ChatButton
+                    id2={chatAuthUser.uid}
+                    id={id}
+                    chatsetting={2}
+                    signup={props.signup}
+                    demonstration={demonstration}
+                  />
+                </div>
+              )}
 
               <div
                 //id="before-before-link-summary-id"
