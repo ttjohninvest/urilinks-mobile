@@ -2173,7 +2173,7 @@ style={{
             display: "inline-block",
           }}
         >
-          {new URLSearchParams(window.location.search).get("x") !== "readonly" && <div>
+          {/* {new URLSearchParams(window.location.search).get("x") !== "readonly" && <div>
             <input
               type="checkbox"
               checked={props.selectedLinkIds.includes(props.id)}
@@ -2182,7 +2182,7 @@ style={{
               }
             />
             &nbsp;&nbsp;Check to include in batch delete
-          </div>}
+          </div>} */}
           <div>
             {" "}
             <a

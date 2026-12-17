@@ -1536,7 +1536,7 @@ export const Header = (props) => {
                     </button>
                   )}
 
-                {window.location.pathname === "/dashboard" &&
+                {/* {window.location.pathname === "/dashboard" &&
                   ni !== "1" &&
                   ni !== "2" &&
                   ni !== "3" &&
@@ -1568,7 +1568,7 @@ export const Header = (props) => {
                         Batch delete selected links
                       </span>
                     </button>
-                  )}
+                  )} */}
 
                 {window.location.pathname === "/dashboard" &&
                   ni !== "1" &&
