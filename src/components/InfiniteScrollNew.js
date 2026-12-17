@@ -908,6 +908,8 @@ const InfiniteScrollNew = (props) => {
                   key={link.id}
                   //className="border-bottom-1t padding-left-1t- padding-top-1t tw-pt-[0.5rem] margin-right-1"
                           style={{
+                               
+    width: "calc(100% - 1rem)",
     borderRadius: "1rem",
     backgroundColor: "white",
     padding: "1rem",
