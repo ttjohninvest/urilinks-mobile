@@ -1220,7 +1220,7 @@ console.log("ALL LINKS DEBUG =", JSON.stringify({
 
             <div id="forvideo"></div>
 
-                      <div className="border-left-5-">
+                      <div className="border-left-5">
                         <div id="before-link-summary-id" className="tw-mb-[1rem]-"></div>
 
                         <div
