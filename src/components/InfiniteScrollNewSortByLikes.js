@@ -592,7 +592,15 @@ const InfiniteScrollNewSortByLikes = (props) => {
             <div
               id={link.id}
               key={link.id}
-              className="border-bottom-1t padding-left-1t- padding-top-1t tw-pt-[0.5rem]"
+              //className="border-bottom-1t padding-left-1t- padding-top-1t tw-pt-[0.5rem]"
+                    style={{
+    borderRadius: "1rem",
+    backgroundColor: "white",
+    padding: "1rem",
+    marginBottom: "1rem",
+    marginRight: "1rem",
+    boxSizing: "border-box",
+  }}
             >
               <LinkListItem
                 sessionRemoveLink={sessionRemoveLink}
