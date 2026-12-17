@@ -34,13 +34,20 @@
   margin-left: 0;
 }
 
+.mobile-column-two .scrollable-div2content {
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
 .mobile-columns > .mobile-column-two {
   // padding-left: 1rem;
   // padding-right: 1rem;
   padding-left: 0;
 padding-right: 0;
   box-sizing: border-box;
-  overflow-x: hidden;
+  //overflow-x: hidden;
 }
 
 .mobile-column-two .width295,
