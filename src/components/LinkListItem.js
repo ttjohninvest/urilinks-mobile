@@ -2043,7 +2043,23 @@ const playInPlaceVideo = (id, Url, frequency, event) => {
 
 
   return (
-    <div key={props.index}>
+    <div key={props.index}
+  style={{
+    margin: 0,
+    //padding: 0,
+    width: "100%",
+    boxSizing: "border-box"
+  }}
+>
+    {/* <div key={props.index}> */}
+      
+      
+      
+      
+      
+      
+      
+      
       <div id="divtop" />
 
       {/* <div>
