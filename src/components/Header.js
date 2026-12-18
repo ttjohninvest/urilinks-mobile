@@ -206,6 +206,25 @@ export const Header = (props) => {
 
   const baseUrl = window.location.origin;
 
+  const [sharedPhotoURL, setSharedPhotoURL] = useState("");
+
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  if (x === "readonly" && id) {
+    database
+      .ref(`users/${id}/gud/gud/photourl`)
+      .once("value")
+      .then((snapshot) => {
+        setSharedPhotoURL(snapshot.val() || "");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }
+}, [x]);
+
   function decrypt(text, key) {
     if (text === null) return null;
 
@@ -1194,9 +1213,10 @@ export const Header = (props) => {
                 </div>
               </div>
 
-              {props.auth.uid || signup === "0" ? (
+              {props.auth.uid || signup === "0" || x === "readonly" ? (
                 <img
-                  src={photoURL}
+                  //src={photoURL}
+                  src={x === "readonly" ? (sharedPhotoURL || myprofile) : photoURL}
                   width="34"
                   height="34"
                   style={{

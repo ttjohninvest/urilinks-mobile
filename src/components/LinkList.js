@@ -1012,7 +1012,7 @@ console.log("ALL LINKS DEBUG =", JSON.stringify({
           && 
           linksCount >= 0 && 
           (
-            <div className={`tw-ml-[1rem] tw-mt-[0.5rem] ${!!props.auth.uid?'tw-mb-[0.5rem]':'tw-mb-[1rem]'} tw-mt-0 tw-mb-0`}>Links found: {linksCount}</div>
+            <div className={`tw-mt-[0.5rem] ${!!props.auth.uid?'tw-mb-[0.5rem]':'tw-mb-[1rem]'} tw-mt-0 tw-mb-0`}>Links found: {linksCount}</div>
           )}
         </div>
       
