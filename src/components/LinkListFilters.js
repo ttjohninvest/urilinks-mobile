@@ -2993,7 +2993,7 @@ const source =
           //paddingBottom: "0.5rem",
         }}
       >
-        {` ${baseUrl}+"/dashboard?signup=0&x=readonly&source=shared&id=`}
+        {`${baseUrl}/dashboard?signup=0&x=readonly&source=shared&id=`}
         {props.uid}
       </a>
     </div>
@@ -3036,7 +3036,7 @@ const source =
                                     paddingBottom: "0.5rem",
                                   }}
                                 >
-                                  {` ${baseUrl}/dashboard?signup=0&x=readonly&source=shared&id=`}
+                                  {`${baseUrl}/dashboard?signup=0&x=readonly&source=shared&id=`}
                                   {props.uid}
                                 </a>
                               </div>
