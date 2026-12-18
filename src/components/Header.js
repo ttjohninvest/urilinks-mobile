@@ -450,40 +450,76 @@ useEffect(() => {
       sessionStorage.setItem("isClosing", "true");
     };
 
-    const handleUnload = () => {
+  //   const handleUnload = () => {
+  //     if (sessionStorage.getItem("isClosing") === "true") {
+  //       Object.keys(sessionStorage).forEach((key) => {
+  //         if (key.indexOf("urilinks|") === 0) {
+  //           sessionStorage.removeItem(key);
+  //         }
+  //       });
+
+  //       console.log("Tab closed");
+
+  //       if (props.theloggedin.loggedin === 1) {
+  //         logoutit();
+  //       }
+  //     }
+
+  //     sessionStorage.removeItem("isClosing");
+
+  //     Object.keys(sessionStorage).forEach((key) => {
+  //       if (key.indexOf("urilinks|") === 0) {
+  //         sessionStorage.removeItem(key);
+  //       }
+  //     });
+  //   };
+
+  //   window.addEventListener("beforeunload", handleWindowClose);
+
+  //   window.addEventListener("unload", handleUnload);
+
+  //   return () => {
+  //     window.removeEventListener("beforeunload", handleWindowClose);
+
+  //     window.removeEventListener("unload", handleUnload);
+  //   };
+  // }, []);
+
+   const handleUnload = () => {
       if (sessionStorage.getItem("isClosing") === "true") {
         Object.keys(sessionStorage).forEach((key) => {
           if (key.indexOf("urilinks|") === 0) {
             sessionStorage.removeItem(key);
           }
         });
-
+        // Perform cleanup or API call (e.g., logout)
+        // Use navigator.sendBeacon for reliable data transmission
         console.log("Tab closed");
-
+        //alert("props.theloggedin.loggedin=" + props.theloggedin.loggedin);
         if (props.theloggedin.loggedin === 1) {
           logoutit();
         }
       }
-
       sessionStorage.removeItem("isClosing");
-
       Object.keys(sessionStorage).forEach((key) => {
+        //this won't remove the logged in session, sessionStorage.clear() does, which was causing the refresh problem
         if (key.indexOf("urilinks|") === 0) {
           sessionStorage.removeItem(key);
         }
       });
     };
 
+    //window.onbeforeunload = null;
     window.addEventListener("beforeunload", handleWindowClose);
-
     window.addEventListener("unload", handleUnload);
 
     return () => {
       window.removeEventListener("beforeunload", handleWindowClose);
-
       window.removeEventListener("unload", handleUnload);
     };
   }, []);
+
+ 
 
   function slowScrollDown(distance, duration) {
     const startingY = window.pageYOffset;
@@ -861,14 +897,15 @@ useEffect(() => {
     }
   };
 
-  const logoutit = async () => {
+   const logoutit = async () => {
     console.log("LOGOUTIT WAS CALLED");
-    console.trace("LOGOUTIT CALL STACK");
-
+console.trace("LOGOUTIT CALL STACK");
     try {
-      props.setHasrefreshed({
-        hasrefreshed: false,
-      });
+      //handleUpdate();
+
+      //handleUpdate2();
+
+      props.setHasrefreshed({ hasrefreshed: false });
 
       setTheplan2({
         customerId: "",
@@ -876,26 +913,25 @@ useEffect(() => {
         subscriptionId: "",
         uid: "",
       });
-
       props.setTextFilter("");
       props.sortByDescription();
-
       setPhotourl("");
       setGoogleUserData({});
       setBmok2(true);
 
       setSignup(false);
-
-      props.setSignup({
-        signup: false,
-      });
+      props.setSignup({ signup: false });
 
       setLinks([]);
+      // dispatch({ type: "CLEAR_USERS" });
+      // dispatch({ type: "CLEAR_FOLLOWING" });
+      // dispatch({ type: "CLEAR_FOLLOWER" });
 
       props.clearUsers();
       props.clearFollowing();
       props.clearFollower();
 
+      //props.stopScrolling2();
       if (typeof props.stopScrolling2 === "function") {
         props.stopScrolling2();
       }
@@ -913,16 +949,21 @@ useEffect(() => {
 
         console.log("OFFLINE WRITE FINISHED");
       }
-
       sessionStorage.clear();
+     
 
-      console.log("BEFORE startLogout");
+console.log("BEFORE startLogout");
+
 
       await props.startLogout();
 
       console.log("AFTER startLogout");
 
-      console.log("FIREBASE USER AFTER LOGOUT =", firebase.auth().currentUser);
+
+console.log(
+  "FIREBASE USER AFTER LOGOUT =",
+  firebase.auth().currentUser
+);
 
       sessionStorage.clear();
 
