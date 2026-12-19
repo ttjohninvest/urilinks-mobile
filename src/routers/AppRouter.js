@@ -188,19 +188,14 @@ console.log("LoginPage details =", JSON.stringify(LoginPage));
             //component={TermsAndPrivacyPolicy}
             component={UriLinksLegal}
           />
-{/* 
+
           <PrivateRoute
             path="/manual"
             signup={props.signup}
-            x1="usage"
             component={Manual}
-          /> */}
+          />
 
-          <Route
-  exact
-  path="/manual"
-  component={Manual}
-/>
+        
 
           <PrivateRoute
             path="/use"
