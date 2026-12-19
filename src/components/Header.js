@@ -1631,7 +1631,7 @@ console.log(
                     </button>
                   )} */}
 
-                {window.location.pathname === "/dashboard" &&
+                {/* {window.location.pathname === "/dashboard" &&
                   ni !== "1" &&
                   ni !== "2" &&
                   ni !== "3" &&
@@ -1663,7 +1663,7 @@ console.log(
                         Delete all links
                       </span>
                     </button>
-                  )}
+                  )} */}
 
                 {console.log(
                   "Header.js, 1 props.theplan.plan=" + props.theplan.plan,
