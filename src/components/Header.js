@@ -1451,7 +1451,7 @@ console.log(
                     id="manual"
                     className="tw-no-underline button-2"
                     to="/manual"
-                    target="_blank"
+                   // target="_blank"
                   >
                     <span
                       style={{
