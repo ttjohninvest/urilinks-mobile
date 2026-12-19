@@ -2965,7 +2965,7 @@ const source =
                     marginTop: readonly === true ? "-1rem" : undefined,
                   }}
                 >
-                  {!!props.auth.uid === true && (
+                  {/* {!!props.auth.uid === true && (
                     <span>
                       <div className="">
                         {readonly === false && (
@@ -3015,8 +3015,8 @@ const source =
                         )}
                       </div>
                     </span>
-                  )}
-                  {!!props.auth.uid === false && (
+                  )} */}
+                  {/* {!!props.auth.uid === false && (
                     <span>
                       <div className="">
                         {readonly === false && (
@@ -3059,9 +3059,9 @@ const source =
                         )}
                       </div>
                     </span>
-                  )}
+                  )} */}
 
-                  {!!props.auth.uid === true ||
+                   {!!props.auth.uid === true ||
                   (!!props.auth.uid === false && rt !== "readonly") ? (
                     <div className="">
                       {readonly === false && <div></div>}
@@ -3102,7 +3102,7 @@ const source =
                         //setSortBy={setSortBy}
                       />} */}
                     </div>
-                  )}
+                  )} 
                 </div>
               
 
