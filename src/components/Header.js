@@ -1529,7 +1529,7 @@ console.log(
                     </button>
                   )}
 
-                {window.location.pathname === "/dashboard" &&
+                {/* {window.location.pathname === "/dashboard" &&
                   ni !== "1" &&
                   ni !== "2" &&
                   ni !== "3" &&
@@ -1561,9 +1561,9 @@ console.log(
                         Email your sharable link
                       </span>
                     </button>
-                  )}
+                  )} */}
 
-                {window.location.pathname === "/dashboard" &&
+                {/* {window.location.pathname === "/dashboard" &&
                   ni !== "1" &&
                   ni !== "2" &&
                   ni !== "3" &&
@@ -1595,7 +1595,7 @@ console.log(
                         Get my gmail contacts
                       </span>
                     </button>
-                  )}
+                  )} */}
 
                 {/* {window.location.pathname === "/dashboard" &&
                   ni !== "1" &&
