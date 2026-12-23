@@ -1446,7 +1446,7 @@ console.log(
                   <div></div>
                 )}
 
-                {ni !== "1" && ni !== "2" && ni !== "3" && (
+                {/* {ni !== "1" && ni !== "2" && ni !== "3" && (
                   <Link
                     id="manual"
                     className="tw-no-underline button-2"
@@ -1464,7 +1464,7 @@ console.log(
                       Manual
                     </span>
                   </Link>
-                )}
+                )} */}
 
                 {ni !== "1" && ni !== "2" && ni !== "3" && (
                   <HeaderAccountMenu
