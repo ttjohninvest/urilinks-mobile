@@ -6,6 +6,8 @@ import ReactDOM from "react-dom";
 import { Provider } from "react-redux";
 import AppRouter, { history } from "./routers/AppRouter";
 
+import DesktopReference from "./components/DesktopReference";
+
 import { demoUid } from "./firebase/demoUid";
 
 import {
@@ -725,9 +727,14 @@ if (expr) {
 
 console.log("APP.JS IS STARTING");
 
+// ReactDOM.render(
+//   <LoadingPage />,
+//   document.getElementById("app")
+// );
+
 ReactDOM.render(
-  <LoadingPage />,
-  document.getElementById("app")
-);
+   <DecktopReference />,
+   document.getElementById("app")
+ );
 
 //ReactDOM.render(<CatFetcher />, document.getElementById("app"));
